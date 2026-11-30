@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Contáctanos por correo, teléfono o formulario. Atención de lunes a sábado.">
+    <title>Contacto - Audífonos inalámbricos</title>
+
+    <link rel="icon" type="image/png" href="../media/imagenes/favicon.jpg">
+    <!-- ÍCONOS: Font Awesome por CDN -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/style_contacto.css">
+
+</head>
+<body>
+    <!-- Encabezado: botonera + logotipo -->
+    <header class="encabezado">
+        <nav class="botonera">
+            <a href="../index.html">Inicio</a>
+            <a href="#">Planes</a>
+            <a href="contacto.html">Contacto</a>
+        </nav>
+        <img src="../media/imagenes/logotipo-auriculares_10250-2549.jpg" alt="Logotipo" class="logo">
+    </header>
+
+    <!-- Barra de menú -->
+    <nav class="menu-fijo menu-iconos">
+        <ul class="barra-principal">
+            <li><a href="../index.html"><i class="fa-solid fa-house"></i> Inicio</a></li>
+            <li><a href="productos.html"><i class="fa-solid fa-headphones"></i> Productos</a></li>
+            <li><a href="servicios.html">Servicios</a></li>
+            <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+    </nav>
+
+    <!-- Contenido de esta página -->
+    <section id="Contacto">
+        <h2>Contáctenos</h2>
+
+        <div class="lista">
+            <p>Escríbenos o visítanos:</p>
+            <i class="fa-solid fa-envelope"></i>
+            <a href="mailto:dfasabih@gmail.com">dfasabih@gmail.com</a><br>
+            <i class="fa-solid fa-phone"></i> +51 999 999 999<br>
+            <i class="fa-solid fa-location-dot"></i> Lima, Perú<br>
+            <i class="fa-regular fa-clock"></i> Lunes a sábado, 9:00 a 18:00
+        </div>
+
+        <!-- Formulario de contacto (PA2)
+        <form class="formulario">
+            <label for="nombre">Nombre</label>
+            <input type="text" id="nombre" name="nombre" required>
+
+            <label for="correo">Correo</label>
+            <input type="email" id="correo" name="correo" required>
+
+            <label for="mensaje">Mensaje</label>
+            <textarea id="mensaje" name="mensaje" rows="5"></textarea>
+
+            <button type="submit">Enviar</button>
+        </form> -->
+
+
+
+
+
+        <!-- FORMULARIO DE CONTACTO (Clase N°9)
+             action: vacío porque el sitio no tiene servidor.
+        -->
+    <form class="formulario" name="formulario" method="post" action="">
+
+        <!-- FIELDSET: agrupa campos relacionados. LEGEND: título del grupo -->
+        <fieldset>
+            <legend>Datos personales</legend>
+
+            <!-- CAMPO DE TEXTO (text)
+                required: obligatorio.
+                minlength / maxlength: entre 3 y 50 caracteres. -->
+            <div>
+                <label for="nombre">Nombre *</label>
+                <input type="text" id="nombre" name="nombre"
+                    required minlength="3" maxlength="50"
+                    placeholder="Ingrese su nombre">
+            </div>
+
+            <!-- CORREO (email): debe tener formato de correo para validarse. -->
+            <div>
+                <label for="correo">Correo *</label>
+                <input type="email" id="correo" name="correo"
+                    required placeholder="nombre@dominio.com">
+            </div>
+
+            <!-- CELULAR (tel)
+                pattern: expresión regular = 9 dígitos que empiecen con 9.
+                title: mensaje si es incorrecto. -->
+            <div>
+                <label for="celular">Celular *</label>
+                <input type="tel" id="celular" name="celular"
+                    required pattern="9[0-9]{8}"
+                    title="Debe tener 9 dígitos y empezar con 9"
+                    placeholder="999 999 999">
+            </div>
+
+            <!-- CAMPO NUMÉRICO (number)
+                min / max: edad entre 18 y 55.
+                step: avanza de 1 en 1. -->
+            <div>
+                <label for="edad">Edad</label>
+                <input type="number" id="edad" name="edad"
+                    min="18" max="55" step="1">
+            </div>
+
+            <!-- CAMPO DE FECHA (date)
+                min / max: solo fechas dentro de ese rango. -->
+            <div>
+                <label for="fecha">Fecha de visita</label>
+                <input type="date" id="fecha" name="fecha"
+                    min="2026-01-01" max="2026-12-31">
+            </div>
+        </fieldset>
+
+        <fieldset>
+            <legend>Tu consulta</legend>
+
+        <!-- LISTA DE SELECCIÓN (select y option)
+             selected: opción elegida por defecto.
+             La primera opción tiene value="" para obligar a elegir. -->
+            <div>
+                <label for="marca">Marca de interés *</label>
+                <select id="marca" name="marca" required>
+                    <option value="" selected>-- Seleccione --</option>
+                    <option value="sony">Sony</option>
+                    <option value="jbl">JBL</option>
+                    <option value="apple">Apple</option>
+                    <option value="samsung">Samsung</option>
+                </select>
+            </div>
+
+            <!-- SELECCIÓN ÚNICA (radio) -->
+            <div>
+                <p>Tipo de consulta *</p>
+                <input type="radio" id="compra" name="tipo" value="compra" checked>
+                <label for="compra">Compra</label>
+
+                <input type="radio" id="garantia" name="tipo" value="garantia">
+                <label for="garantia">Garantía</label>
+
+                <input type="radio" id="reparacion" name="tipo" value="reparacion">
+                <label for="reparacion">Reparación</label>
+            </div>
+
+            <!-- SELECCIÓN MÚLTIPLE (checkbox): se pueden marcar varios. -->
+            <div>
+                <p>¿Cómo nos conociste?</p>
+                <input type="checkbox" id="facebook" name="medio" value="facebook">
+                <label for="facebook">Facebook</label>
+
+                <input type="checkbox" id="instagram" name="medio" value="instagram">
+                <label for="instagram">Instagram</label>
+
+                <input type="checkbox" id="amigo" name="medio" value="amigo">
+                <label for="amigo">Un amigo</label>
+            </div>
+
+            <!-- TEXTO LARGO (textarea)
+             minlength / maxlength: entre 10 y 300 caracteres. -->
+            <div>
+            <label for="mensaje">Mensaje *</label>
+            <textarea id="mensaje" name="mensaje" rows="5"
+                      required minlength="10" maxlength="300"
+                      placeholder="Escriba su consulta"></textarea>
+            </div>
+        </fieldset>
+
+        <!-- BOTONES
+         submit: envía la información.
+         reset: limpia el formulario.
+         value: texto que muestra el botón. -->
+        <div class="botones-form">
+            <input type="submit" name="enviar" value="Enviar">
+            <input type="reset" name="limpiar" value="Limpiar">
+        </div>
+    </form>
+
+    </section>
+
+    <!-- MAPA DE GOOGLE MAPS -->
+    <h2>Encuéntranos</h2>
+    <div class="mapa">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15607.234443716428!2d-76.97942018508908!3d-12.05668566598802!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9105c666c92e3e77%3A0xb680b42a1c459c66!2sMall%20Aventura%20Santa%20Anita!5e0!3m2!1ses!2spe!4v1794533623367!5m2!1ses!2spe" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"
+                title="Mapa de ubicación de nuestra tienda de audífonos"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                allowfullscreen>
+        </iframe>
+    </div>
+
+
+</body>
+</html>

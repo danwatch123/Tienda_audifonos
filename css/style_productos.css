@@ -1,0 +1,80 @@
+h2 {
+    color: var(--color-primario);
+    font-family: var(--fuente-titulos);
+    font-size: 50px;
+    text-align: center;
+    text-shadow: 2px 5px 10px;
+}
+
+h3 {
+    width: fit-content;
+    margin: 20px auto;
+    padding: 5px 15px;
+}
+
+p {
+    text-align: center;
+    
+}
+
+
+/* TABLE  DE  PRECIOS */
+
+/* Contenedor: si la tabla es más ancha que la pantalla,
+   aparece una barra de desplazamiento */
+.tabla-scroll {
+    overflow-x: auto;
+    max-width: 900px;
+    margin: 30px auto;
+}
+
+/* border-collapse: collapse fusiona los bordes de las celdas */
+.tabla-precios {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: var(--color-claro);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Título de la tabla */
+.tabla-precios caption {
+    font-size: 22px;
+    font-weight: bold;
+    padding: 10px;
+    background-color: var(--color-oscuro);
+    color: var(--color-claro);
+}
+
+/* Bordes y espacio interno de todas las celdas */
+.tabla-precios th,
+.tabla-precios td {
+    border: 1px solid var(--color-primario);
+    padding: 10px 15px;
+    text-align: left;
+}
+
+/* Cabecera de la tabla */
+.tabla-precios thead th {
+    background-color: var(--color-primario);
+    color: var(--color-claro);
+    text-align: center;
+}
+
+/* Cabeceras de fila */
+.tabla-precios tbody th {
+    background-color: rgba(124, 58, 237, 0.25); /* violeta con transparencia */
+    text-align: center;
+}
+
+/* FILAS CEBRA: las filas pares del cuerpo con otro color */
+.tabla-precios tbody tr:nth-child(even) {
+    background-color: rgba(124, 58, 237, 0.12); /* violeta muy suave */
+}
+
+/* Pie de la tabla */
+.tabla-precios tfoot td {
+    text-align: center;
+    font-style: italic;
+    background-color: var(--color-claro);
+    color: var(--color-oscuro);
+}

@@ -1,0 +1,128 @@
+/* Formulario de contacto */
+.formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+    max-width: 400px;
+    margin: 30px auto;
+    padding: 20px;
+    background-color: var(--color-claro-transparente);
+    border-radius: 10px;
+}
+
+/* FORMULARIO */
+
+/* Caja del formulario: centrada y con fondo semitransparente */
+.formulario {
+    max-width: 500px;
+    margin: 30px auto;
+    padding: 20px;
+    background-color: var(--color-claro-transparente);
+    border-radius: 10px;
+}
+
+/* FIELDSET: recuadro que agrupa los campos */
+.formulario fieldset {
+    margin-bottom: 15px;
+    border: 2px solid var(--color-primario);
+    border-radius: 8px;
+}
+
+/* LEGEND: título de cada grupo */
+.formulario legend {
+    font-weight: bold;
+    color: var(--color-primario);
+    padding: 0 8px;
+}
+
+/* Cada div es una fila: label arriba y campo abajo */
+.formulario fieldset div {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 10px;
+}
+
+/* Radios y checkboxes: en fila, con su texto al lado */
+.formulario fieldset div:has(input[type="radio"]),
+.formulario fieldset div:has(input[type="checkbox"]) {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px;
+}
+
+/* Campos de texto, número, fecha, lista y texto largo */
+.formulario input,
+.formulario select,
+.formulario textarea {
+    padding: 8px;
+    border: 2px solid var(--color-primario);
+    border-radius: 5px;
+}
+
+/* SEUDOCLASES DE VALIDACIÓN */
+
+/* :valid → el campo cumple la validación */
+.formulario input:valid,
+.formulario select:valid,
+.formulario textarea:valid {
+    background-color: var(--color-claro);
+}
+
+/* :invalid → el campo NO cumple la validación */
+.formulario input:invalid,
+.formulario select:invalid,
+.formulario textarea:invalid {
+    background-color: rgba(236, 72, 153, 0.2); /* rosado suave */
+}
+
+/* :out-of-range → número o fecha fuera del min / max */
+.formulario input:out-of-range {
+    background-color: rgba(236, 72, 153, 0.45); /* rosado más fuerte */
+}
+
+/* BOTONES */
+.botones-form {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.botones-form input {
+    padding: 10px 25px;
+    border: none;
+    border-radius: 5px;
+    color: var(--color-claro);
+    cursor: pointer;          /* manito al pasar el mouse */
+}
+
+/* Botón Enviar: violeta */
+.botones-form input[type="submit"] {
+    background-color: var(--color-primario);
+}
+
+/* Botón Limpiar: oscuro */
+.botones-form input[type="reset"] {
+    background-color: var(--color-oscuro);
+}
+
+
+/* MAPA  RESPONSIVE */
+
+/* Contenedor: ocupa el ancho disponible (máximo 800px)
+   y aspect-ratio mantiene la proporción 16:9 */
+.mapa {
+    width: 100%;
+    max-width: 800px;
+    aspect-ratio: 16 / 9;
+    margin: 20px auto;
+}
+
+/* El iframe llena todo el contenedor */
+.mapa iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    border-radius: 10px;
+}

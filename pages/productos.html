@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Catálogo de audífonos inalámbricos: modelos, características y precios.">
+    <title>Productos - Audífonos inalámbricos</title>
+
+    <link rel="icon" type="image/png" href="../media/imagenes/favicon.jpg">
+    <!-- ÍCONOS: Font Awesome por CDN -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/style_productos.css">
+
+</head>
+<body>
+    <header class="encabezado">
+        <nav class="botonera">
+            <a href="../index.html">Inicio</a>
+            <a href="#">Planes</a>
+            <a href="contacto.html">Contacto</a>
+        </nav>
+        <img src="../media/imagenes/logotipo-auriculares_10250-2549.jpg" alt="Logotipo" class="logo">
+    </header>
+
+    <nav class="menu-fijo menu-iconos">
+        <ul class="barra-principal">
+            <li><a href="../index.html"><i class="fa-solid fa-house"></i> Inicio</a></li>
+            <li><a href="productos.html"><i class="fa-solid fa-headphones"></i> Productos</a></li>
+            <li><a href="servicios.html">Servicios</a></li>
+            <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+    </nav>
+
+    <h2>Nuestros productos</h2>
+
+    <section id="Productos">
+    <h3 class="h3">Audífonos</h3>
+    <p><strong>Ofrecemos una amplia variedad de marcas y modelos</strong></p>
+    <img src="../media/imagenes/audifono_apple.jpg" alt="Audífono">
+    </section>
+
+    <section id="Productos">
+    <h3 class="h3">Parlantes</h3>
+    <p><strong>Ofrecemos una amplia variedad de marcas y modelos</strong></p>
+    <img src="../media/imagenes/parlante_bluetooth_1.jpg" alt="Audífono">
+    </section>
+
+    <section id="Productos">
+    <h3 class="h3">Micrófonos</h3>
+    <p><strong>Ofrecemos una amplia variedad de marcas y modelos</strong></p>
+    <img src="../media/imagenes/microfonos_1.jpg" alt="Audífono">
+    </section>
+
+
+    <!-- 
+     TABLA DE PRECIOS -->
+<div class="tabla-scroll">
+    <table class="tabla-precios">
+
+        <!-- CAPTION: título de la tabla -->
+        <caption>Comparativa de audífonos 2026</caption>
+
+        <!-- THEAD: cabecera con los títulos de las columnas.
+             scope="col": cada th es el título. -->
+        <thead>
+            <tr>
+                <th scope="col">Tipo</th>
+                <th scope="col">Marca</th>
+                <th scope="col">Modelo</th>
+                <th scope="col">Batería</th>
+                <th scope="col">Precio</th>
+            </tr>
+        </thead>
+
+        <!-- TBODY: datos -->
+        <tbody>
+            <tr>
+                <!-- ROWSPAN="3": ocupa 3 filas (vertical) -->
+                <th scope="row" rowspan="3">Over-ear</th>
+                <td>Sony</td>
+                <td>WH-1000XM5</td>
+                <td>30 h</td>
+                <td>S/ 1 299</td>
+            </tr>
+            <tr>
+                <td>Bose</td>
+                <td>QuietComfort Ultra</td>
+                <td>24 h</td>
+                <td>S/ 1 499</td>
+            </tr>
+            <tr>
+                <td>Sennheiser</td>
+                <td>Momentum 4</td>
+                <td>60 h</td>
+                <td>S/ 1 199</td>
+            </tr>
+            <tr>
+                <!-- rowspan del segundo grupo -->
+                <th scope="row" rowspan="3">In-ear</th>
+                <td>Apple</td>
+                <td>AirPods Pro 2</td>
+                <td>6 h</td>
+                <td>S/ 999</td>
+            </tr>
+            <tr>
+                <td>Samsung</td>
+                <td>Galaxy Buds3 Pro</td>
+                <td>6 h</td>
+                <td>S/ 849</td>
+            </tr>
+            <tr>
+                <td>Xiaomi</td>
+                <td>Redmi Buds 6 Pro</td>
+                <td>9 h</td>
+                <td>S/ 299</td>
+            </tr>
+        </tbody>
+
+        <!-- TFOOT: abajo de la tabla.
+             COLSPAN="5": la celda ocupa las 5 columnas (horizontal) -->
+        <tfoot>
+            <tr>
+                <td colspan="5">Precios referenciales en soles. Incluyen IGV.</td>
+            </tr>
+        </tfoot>
+    </table>
+</div>
+
+
+
+
+</body>
+</html>

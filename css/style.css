@@ -1,0 +1,729 @@
+
+
+/* Selector universal: se aplica a todos los elementos */
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    /* El color de fondo no lo uso porque hay una imagen de fondo */
+    /* --color-fondo: #00FFFF; */ 
+    --fuente-titulos: "Roboto", sans-serif;
+
+    /* PALETA DE COLORES (solo 4 colores en todo el sitio)
+       Se guardan en variables para usarlos con var(--nombre)
+       y poder cambiarlos todos desde aquí. */
+    --color-oscuro:   #1E1B4B;  /* índigo oscuro: menú, fondos y texto */
+    --color-primario: #7C3AED;  /* violeta: títulos y botones */
+    --color-acento:   #EC4899;  /* rosado: título grande, hover y detalles */
+    --color-claro:    #F5F3FF;  /* lavanda muy claro: tarjetas y texto sobre fondos oscuros */
+
+    /* Los mismos colores con transparencia (rgba) */
+    --color-claro-transparente: rgba(245, 243, 255, 0.9);
+    --color-oscuro-sombra:      rgba(30, 27, 75, 0.5);
+}
+
+
+/* Color de fondo usando variable */
+body {
+    background-color: var(--color-fondo);
+    color: var(--color-oscuro); /* color del texto con la paleta */
+
+}
+
+
+/* GOOGLE FONTS: fuente y respaldo (serif) */
+.average-regular {
+  font-family: "Average", serif;
+  font-weight: 400; /* grosor normal */
+  font-style: normal; /* sin cursiva */
+}
+
+
+/* IMÁGENES: adaptar imágenes  */
+img {
+    max-width: 100%; /* imagen se mantiene en el contenedor */
+    height: auto;  /* mantiene proporción al cambiar de tamaño */
+    display: block; /* quita espacio debajo */
+}
+
+/* TÍTULO */
+h1 {
+    color: var(--color-acento);
+    font-size: 150px;
+    font-family: var(--fuente-titulos);
+    text-align: center;
+    text-shadow: 2px 5px 10px;
+
+}
+
+/* SUBTÍTULO */
+h2 {
+    color: var(--color-primario);
+    font-family: var(--fuente-titulos);
+    font-size: 50px;
+    text-align: center;
+    text-shadow: 2px 5px 10px;
+}
+
+/* SUBTÍTULO DE CADA IMÁGEN */
+h3 {
+    color: var(--color-primario);
+    text-decoration: underline;
+    font-family: var(--fuente-titulos);
+    border-style: solid;
+    border-width: 3px;
+    border-color: var(--color-primario);
+    border-radius: 5px;
+}
+
+
+/* SUBTÍTULO DEL VIDEO DE YOUTUBE */
+.h3 {
+    color: var(--color-primario);
+    font-family: var(--fuente-titulos);
+    font-size: 30px;
+    text-align: center;
+    text-shadow: 2px 5px 10px;
+    text-decoration: none;
+    border-style: none;
+}
+
+/* FONDO DEL H1 */
+#dispositivos1 {
+    background-color: var(--color-oscuro);
+}
+
+/* formato para el texto */
+.resaltado {
+    background-color: var(--color-acento);
+    color: var(--color-claro);
+}
+
+.textocolor {
+    color: var(--color-claro);
+}
+
+
+/* ESPACIOS PARA LA CAJA: margin (fuera de la caja)-padding (dentro) */
+.caja {
+    background-color: var(--color-primario);
+    /* width: 50%; */
+
+    /* margin */
+    margin-top: 20px;
+    margin-bottom: 20px;
+    margin-right: 10px;
+    margin-left: 10px;
+
+     /* padding */
+    padding-top: 20px;
+    padding-bottom: 20px;
+    padding-right: 10px;
+    padding-left: 10px;
+}
+
+
+/* flexbox-padre */
+   /* display: flex          → activa flexbox; los hijos se ordenan en fila.
+   justify-content        → reparte el espacio horizontal entre los hijos.
+   flex-direction: row    → los hijos van en fila (horizontal).
+   flex-wrap: wrap        → si no caben, pasan a la siguiente fila.
+   width: 80% + margin: auto → caja más angosta y centrada. */
+.contenedor-flex {
+    background-color: var(--color-oscuro);
+    display: flex;
+    justify-content: space-around;
+    flex-direction: row;
+    flex-wrap: wrap;
+    width: 80%;
+    margin: auto;
+
+}
+
+/* flexbox hijo */
+/* flex-basis → ancho inicial de cada tarjeta.
+   flex-grow: 1 → las tarjetas crecen para ocupar el espacio libre. */
+.contenedor {
+    background-color: var(--color-claro);
+    margin: 5px;
+    padding: 5px;
+    text-align: center;
+    flex-basis: 400px;
+    flex-grow: 1;
+    align-items: flex-end;
+        
+}
+
+/* IMAGEN DE FONDO DE LA PÁGINA
+   no-repeat  → una sola imagen, sin copias.
+   cover      → la imagen se agranda hasta cubrir toda la pantalla
+                sin deformarse.
+   fixed      → la imagen queda quieta al hacer scroll.
+   min-height: 100vh → el body mide al menos toda la pantalla
+                (vh = alto de la ventana) y puede crecer. */
+body {
+    background-image: url(../media/imagenes/mujer_audifono.jpg);
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-attachment: fixed;
+    background-position: center top;
+    min-height: 100vh;
+    /* width: 400px; */
+}
+
+/* Redondeo y sombras de todas las imágenes */
+img {
+    border-radius: 25px;
+    box-shadow: 5px 3px var(--color-oscuro-sombra);
+    margin:  0 auto;
+}
+    
+/* DISEÑO DE ÍCONOS: CAJA VERDE DE ABAJO */
+   /* width: fit-content → la caja mide lo que mide su contenido.
+   margin: 40px auto  → 40px arriba y abajo, centrada a los lados. */
+.lista {
+    background-color: var(--color-claro);
+    width: fit-content;
+    margin: 40px auto;
+    padding: 15px 30px;
+    
+}
+
+/* Solo el párrafo que está DENTRO de .lista (el título de la caja).
+   transform: rotate → TRANSFORMACIÓN: lo inclina 3 grados. */
+.lista p {
+    text-align: center;
+    font-size: 20px;
+    transform: rotate(-3deg);
+}
+
+
+/* Hipervínculos */
+/* Deben ir en este orden: link, visited, hover, active. */
+
+
+/* :link → enlace que todavía no se ha visitado. */
+a:link {
+    color: var(--color-acento);
+    text-decoration: none;
+}
+/* :visited → enlace que ya se visitó. */
+a:visited {
+    color: var(--color-primario);
+}
+
+/* :hover → cuando el mouse pasa por encima.
+   transition: el cambio de color se hace de forma suave. */
+a:hover {
+    color: var(--color-claro);
+    background-color: var(--color-acento);
+    text-decoration: underline;
+    transition: 0.3s ease;
+}
+
+/* :active → en el momento en que se hace clic. */
+a:active {
+    color: var(--color-oscuro);
+}
+
+.hiper {
+    display:block;
+    width:fit-content;
+    margin: 30px auto;
+    
+    background-color: var(--color-primario);
+    color: var(--color-claro);
+    padding: 12px 30px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-size: 20px;
+}
+
+/* BOTONERA: BOTONES VERDES DE ARRIBA*/
+
+/* Contenedor: flexbox pone los botones en fila y los centra. */
+.botonera {
+    display: flex;
+    justify-content: center;
+    padding: 10px 0;
+    margin-bottom: 15px;
+}
+
+/* Cada botón de la botonera. */
+.botonera a {
+    padding: 10px 20px;
+    margin: 0 5px;
+    background-color: var(--color-primario);
+    color: var(--color-claro);
+    text-decoration: none;
+    border-radius: 4px;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+/* Al pasar el mouse: color más oscuro y TRANSFORMACIÓN scale
+   (el botón crece un 5 %). */
+.botonera a:hover {
+    background-color: var(--color-acento);
+    transform: scale(1.05);
+}
+
+/* LISTA DE VIÑETAS DEL ASIDE (barra lateral)
+   list-style-type: square → viñetas cuadradas. */
+aside ul {
+    list-style-type: square;
+    padding-left: 20px;
+}
+aside ul li a {
+    text-decoration: none;
+    color: var(--color-oscuro);
+}
+aside ul li a:hover {
+    color: var(--color-primario);
+}
+
+/* BARRA DE MENÚ PRINCIPAL
+   list-style: none → quita las viñetas de la lista.
+   display: flex    → pone las opciones en fila (menú horizontal). */
+.barra-principal {
+    list-style: none; /* para eliminar viñetas */
+    display: flex; /* para menú horizontal */
+    justify-content: center;
+    background-color: var(--color-oscuro);
+    padding: 0px;
+}
+
+/* Cada enlace del menú. display: block hace que toda el área
+   del botón sea clickeable, no solo el texto. */
+.barra-principal li a {
+    display: block;
+    color: var(--color-claro);
+    padding: 15px 20px;
+    text-decoration: none;
+}
+
+/* Espacio entre el ícono (i) y el texto del menú. */
+.menu-iconos  li a i {
+    margin-right: 8px;
+}
+
+/* Color de fondo al pasar el mouse por una opción. */
+.barra-principal li a:hover {
+    background-color: var(--color-primario);
+}
+
+/* SUBBARRA DE MENÚ DESPLEGABLE */
+/* POSICIONAMIENTO RELATIVO: cada opción del menú es el punto de
+   referencia para su submenú. */
+.barra-principal li{
+    position: relative;
+}
+
+/* POSICIONAMIENTO ABSOLUTO: el submenú se ubica justo debajo
+   de su opción (top: 100%) y está oculto (display: none). */
+.sub-barra {
+    list-style: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: var(--color-primario);
+    display: none;
+    min-width: 180px;
+}
+.sub-barra li a {
+    padding: 10px 15px;
+    color: var(--color-claro);
+}
+
+/* Al pasar el mouse sobre una opción, su submenú aparece. */
+.barra-principal li:hover .sub-barra {
+    display: block;
+}
+
+
+
+/* Anclas y atributos ID-hipervínculo en la misma página */
+
+/* scroll-behavior: smooth → al saltar a una sección, el
+   desplazamiento es suave y no de golpe. */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Segunda regla de la barra de menú. Como está más abajo,
+   reemplaza las propiedades repetidas de la regla anterior
+   (por eso el fondo final es el color oscuro de la paleta). */
+.barra-principal {
+    display: flex;
+    gap: 20px; /* espacio entre opciones */
+    list-style: none;
+    background: var(--color-oscuro);
+    padding: 10px;
+    margin: 0; /* quita el margen que trae la lista */
+}
+.barra-principal li a {
+    color: var(--color-claro);
+    text-decoration: none;
+}
+.barra-principal li a:hover {
+    color: var(--color-acento);
+}
+
+/* Secciones: espacio interno y margen superior al saltar
+   desde el menú, para que la barra fija no tape el título. */
+section {
+    padding: 100px 20px;
+    scroll-margin-top: 80px;
+}
+
+/* POSICIÓN STICKY: la barra se queda pegada arriba (top: 0)
+   al hacer scroll.
+   z-index: 100 → queda por ENCIMA del resto del contenido. */
+.menu-fijo {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+/* REDES SOCIALES DE ABAJO */
+.redes {
+    list-style: none;
+    display: flex; /* íconos en fila */
+    gap: 15px;
+}
+.redes a {
+    text-decoration: none;
+    color: var(--color-oscuro);
+}
+.redes a:hover {
+    color: var(--color-primario);
+}
+
+
+/* ENCABEZADO
+   POSICIONAMIENTO RELATIVO: es el punto de referencia
+   para el logo, que tiene posición absoluta. */
+.encabezado {
+    position: relative;
+    padding: 10px 20px;
+    margin-bottom: 15px;
+}
+
+/* LOGO
+   POSICIONAMIENTO ABSOLUTO: se ubica a 5px del borde superior
+   y 20px del borde derecho del encabezado.
+   OPACITY: 0.7 = 70 % visible (semitransparente).
+   FILTER drop-shadow: sombra que sigue la forma del logo. */
+.logo {
+    position: absolute;
+    top: 5px;          
+    right: 20px;       
+    height: 60px;
+    width: auto;
+    border-radius: 0; 
+    box-shadow: none;  
+    opacity: 0.7;
+    transition: opacity 0.3s ease;
+    filter: drop-shadow(3px 3px 5px var(--color-oscuro-sombra));
+}
+
+/* Al pasar el mouse, el logo se ve al 100 %. */
+.logo:hover {
+    opacity: 1;
+}
+
+/* FOTOS DE LAS MARCAS: ASPECT-RATIO, OBJECT-FIT Y FILTRO
+   aspect-ratio: 4 / 3 → todas las fotos con la misma proporción.
+   object-fit: cover   → la foto llena el espacio sin deformarse
+   (recorta lo que sobra).
+   filter: grayscale   → FILTRO: foto en blanco y negro. */
+.foto {
+    width: 100%;
+    aspect-ratio: 4 / 3;     
+    object-fit: cover; 
+    filter:grayscale(100%);
+    transition: filter 0.4s ease;      
+}
+
+/* Al pasar el mouse: la foto recupera el color (FILTRO con :hover)
+   y sube 10px (TRANSFORMACIÓN translateY). */
+.foto:hover {
+    filter: grayscale(0%);
+    opacity: 1;
+    transform: translateY(-10px);
+}
+
+
+/* CALC(): calcula el ancho de cada tarjeta mezclando unidades:
+   un tercio del ancho (33.33%) menos 20px de márgenes,
+   para que entren 3 tarjetas por fila. Como está más abajo,
+   reemplaza el flex-basis: 400px de la regla anterior. */
+.contenedor {
+    flex-basis: calc(33.33% - 20px);   
+}
+
+/* VIDEOS
+   width: 100% + max-width: 800px → el video se adapta al ancho
+   de la pantalla, pero nunca pasa de 800px. */
+
+/* Video local (MP4). height: auto mantiene su proporción. */
+.video {
+    display: block;
+    width: 100%;          
+    max-width: 800px;     
+    height: auto;        
+    margin: 0 auto;  /* centrado */     
+    border-radius: 10px;
+}
+
+
+/* VIDEO YOUTUBE */
+.video-youtube {
+    display: block;
+    width: 100%;
+    max-width: 800px;
+    aspect-ratio: 16 / 9;
+    margin: 20px auto;
+    border: none;
+}
+
+/* BOTÓN FLOTANTE "VOLVER ARRIBA"
+   POSICIÓN FIXED: queda fijo en la esquina inferior derecha
+   de la pantalla, aunque se haga scroll.
+   display: flex + justify-content + align-items → centran la
+   flecha dentro del botón. */
+.boton-flotante {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: var(--color-acento);
+    color: var(--color-claro);
+    width: 50px;
+    height: 50px;
+    border-bottom: 50%;           /* botón en forma de  cuadrado */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;                /* es para poner el botón encima de todo */
+}
+
+
+/* ============================================================
+   CSS AVANZADO: GRID + DEGRADADO + ÍCONO SVG
+   ============================================================ */
+
+/* DEGRADADO (linear-gradient): el fondo pasa del violeta al
+   rosado en diagonal (135deg). No es una imagen, lo dibuja CSS. */
+.zona-grid {
+    width: 80%;
+    margin: 40px auto;
+    padding: 30px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, var(--color-primario), var(--color-acento));
+}
+
+/* Título de la zona: el ícono SVG y el texto en fila */
+.zona-grid h2 {
+    color: var(--color-claro);
+    text-shadow: 2px 3px 6px var(--color-oscuro-sombra);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin-top: 0;
+}
+
+/* ÍCONO SVG: como es vectorial, se puede agrandar sin perder
+   calidad. Su color viene del h2 (currentColor). */
+.icono-svg {
+    width: 60px;
+    height: 60px;
+    flex-shrink: 0; /* no se achica */
+}
+
+/* GRID-PADRE
+   display: grid → activa grid (filas y columnas a la vez).
+   grid-template-columns: repeat(4, 1fr) → 4 columnas iguales
+   (1fr = una parte del espacio disponible).
+   gap → espacio entre filas y columnas. */
+.grid-beneficios {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+/* GRID-HIJO: cada tarjeta */
+.beneficio {
+    background-color: var(--color-claro);
+    color: var(--color-oscuro);
+    padding: 20px;
+    border-radius: 15px;
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+/* Al pasar el mouse la tarjeta sube un poco (TRANSFORMACIÓN) */
+.beneficio:hover {
+    transform: translateY(-8px);
+}
+
+.beneficio i {
+    font-size: 40px;
+    color: var(--color-primario);
+}
+
+.beneficio h4 {
+    color: var(--color-primario);
+    margin: 10px 0 5px;
+}
+
+/* grid-column: 1 / -1 → la tarjeta va desde la primera
+   hasta la última línea de columna: ocupa toda la fila. */
+.beneficio-ancho {
+    grid-column: 1 / -1;
+}
+
+
+/* DISEÑO RESPONSIVE (enfoque desktop first)
+   Las media queries van al final para que reemplacen
+   a las reglas anteriores cuando se cumpla la condición. */
+
+
+/* TABLETS: pantallas de 768px */
+@media screen and (max-width: 768px) {
+
+    /* TÍTULOS: más pequeños para que no se salgan */
+    h1 {
+        font-size: 80px;
+    }
+    h2 {
+        font-size: 36px;
+    }
+
+    /* ENCABEZADO: botonera y logo uno debajo del otro */
+    .encabezado {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+    }
+
+    /* El logo deja de estar en posición absoluta
+       para que no se encime sobre los botones */
+    .logo {
+        position: static;
+    }
+
+    /* MENÚ: las opciones pasan a la siguiente línea si no caben */
+    .barra-principal {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 5px;
+    }
+
+    /* GRID DE MARCAS: 2 tarjetas por fila */
+    .contenedor-flex {
+        width: 95%;
+    }
+    .contenedor {
+        flex-basis: calc(50% - 10px);
+    }
+
+    /* ZONA GRID: 2 columnas */
+    .zona-grid {
+        width: 95%;
+    }
+    .grid-beneficios {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    /* SECCIONES: menos espacio vacío */
+    section {
+        padding: 50px 15px;
+    }
+}
+
+
+/* CELULARES: pantallas de 480px */
+@media screen and (max-width: 480px) {
+
+    /* TÍTULOS */
+    h1 {
+        font-size: 48px;
+    }
+    h2 {
+        font-size: 28px;
+    }
+    .h3 {
+        font-size: 20px;
+    }
+
+    /* BOTONERA: los botones bajan de línea si no caben */
+    .botonera {
+        flex-wrap: wrap;
+        gap: 5px;
+    }
+
+    /* MENÚ */
+    .barra-principal {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+    }
+
+    /* SUBMENÚ */
+    .sub-barra {
+        position: static;
+        min-width: 100%;
+    }
+
+    /* GRID DE MARCAS: 1 tarjeta por fila */
+    .contenedor {
+        flex-basis: 100%;
+    }
+
+    /* ZONA GRID: 1 columna y título con el ícono arriba */
+    .grid-beneficios {
+        grid-template-columns: 1fr;
+    }
+    .zona-grid {
+        padding: 20px 15px;
+    }
+    .zona-grid h2 {
+        flex-direction: column;
+    }
+
+    /* SECCIONES: espacio mínimo */
+    section {
+        padding: 30px 10px;
+    }
+
+    /* CAJA DE ÍCONOS: menos relleno */
+    .lista {
+        padding: 10px 15px;
+    }
+
+    /* FORMULARIO: ocupa todo el ancho y botones uno debajo del otro */
+    .formulario {
+        padding: 10px;
+    }
+    .botones-form {
+        flex-direction: column;
+    }
+
+    /* TABLA: letra y relleno más pequeños.
+       Si aún no cabe, el contenedor .tabla-scroll
+       permite deslizarla de lado sin mover la página. */
+    .tabla-precios th,
+    .tabla-precios td {
+        padding: 6px 8px;
+        font-size: 14px;
+    }
+}
+
+
+/* Para revisar si algo se sale de los márgenes */
+
+/* * {
+    outline: 1px solid red;
+} */
