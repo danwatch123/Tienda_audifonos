@@ -9,6 +9,8 @@
     <link rel="icon" type="image/png" href="../media/imagenes/favicon.jpg">
     <!-- ÍCONOS: Font Awesome por CDN -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/all.min.css">
+        <!-- PLUGIN bxSlider -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bxslider@4.2.17/dist/jquery.bxslider.min.css">
     <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="../css/style_productos.css">
 
@@ -33,6 +35,17 @@
     </nav>
 
     <h2>Nuestros productos</h2>
+        <!-- GALERÍA CON EL PLUGIN bxSlider -->
+    <section class="galeria">
+        <ul class="slider">
+            <li><img src="../media/imagenes/audifono_sony.jpg" alt="audífono negro con fondo azul" title="Sony: cancelación de ruido"></li>
+            <li><img src="../media/imagenes/audifono_jbl.jpg" alt="audífonos anaranjados sobre equipo de sonido" title="JBL: sonido potente"></li>
+            <li><img src="../media/imagenes/audifono_bose.jpg" alt="audífonos color crema con luces de neón" title="Bose: comodidad premium"></li>
+            <li><img src="../media/imagenes/parlante_bluetooth_1.jpg" alt="parlante bluetooth" title="Parlantes bluetooth"></li>
+            <li><img src="../media/imagenes/microfonos_1.jpg" alt="micrófonos" title="Micrófonos"></li>
+        </ul>
+    </section>
+
 
     <section id="Productos">
     <h3 class="h3">Audífonos</h3>
@@ -128,7 +141,10 @@
 </div>
 
 
-
+<!-- plugin jQuery en bxSlider -->
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>                          <!-- 1° jQuery -->
+<script src="https://cdn.jsdelivr.net/npm/bxslider@4.2.17/dist/jquery.bxslider.min.js"></script> <!-- 2° plugin -->
+<script src="../js/slider.js"></script>                                                       <!-- 3° tu archivo -->
 
 </body>
 </html>
