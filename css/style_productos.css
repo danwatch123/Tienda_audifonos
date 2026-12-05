@@ -78,3 +78,55 @@ p {
     background-color: var(--color-claro);
     color: var(--color-oscuro);
 }
+
+
+
+/* GALERÍA CON bxSlider */
+
+/* Caja del carrusel: centrada y con un ancho máximo */
+.galeria {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Quita las viñetas y el espacio de la lista */
+.slider {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+/* Todas las fotos del mismo tamaño y sin el redondeo general */
+.slider img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+/* Marco del carrusel (lo crea el plugin) con la paleta */
+.bx-wrapper {
+    border: 5px solid var(--color-primario);
+    background: var(--color-claro);
+    box-shadow: 0 0 10px var(--color-oscuro-sombra);
+}
+
+/* Texto (caption) sobre cada foto */
+.bx-wrapper .bx-caption {
+    background: rgba(30, 27, 75, 0.75);
+}
+.bx-wrapper .bx-caption span {
+    color: var(--color-claro);
+    font-size: 18px;
+}
+
+/* Puntitos de abajo: el activo con el color de acento */
+.bx-wrapper .bx-pager.bx-default-pager a {
+    background: var(--color-primario);
+}
+.bx-wrapper .bx-pager.bx-default-pager a:hover,
+.bx-wrapper .bx-pager.bx-default-pager a.active {
+    background: var(--color-acento);
+}
