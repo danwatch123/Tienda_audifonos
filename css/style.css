@@ -79,7 +79,7 @@ h3 {
 
 
 /* SUBTÍTULO DEL VIDEO DE YOUTUBE */
-.h3 {
+.subtitulo-video {
     color: var(--color-primario);
     font-family: var(--fuente-titulos);
     font-size: 30px;
@@ -659,7 +659,7 @@ section {
     h2 {
         font-size: 28px;
     }
-    .h3 {
+    .subtitulo-video {
         font-size: 20px;
     }
 

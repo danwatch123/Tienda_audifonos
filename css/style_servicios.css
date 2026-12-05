@@ -1,0 +1,119 @@
+/* ============================================================
+   ESTILOS DE LA PÁGINA SERVICIOS (la que usa Bootstrap)
+   Este archivo va DESPUÉS de Bootstrap, así que sus reglas
+   corrigen lo que Bootstrap cambia para que la página se vea
+   igual que las demás.
+   ============================================================ */
+
+/* CORRECCIONES: Bootstrap cambia la fuente, el tamaño de letra
+   y quita el margen del body. Aquí lo devolvemos a como se ve
+   en las otras páginas. */
+body {
+    font-family: "Times New Roman", Times, serif;
+    font-size: 16px;
+    line-height: normal;
+    margin: 8px;
+}
+
+/* Bootstrap le quita la negrita y el margen a los títulos */
+h2, h3, h4 {
+    font-weight: bold;
+}
+h2 {
+    margin: 0.83em 0;
+    line-height: normal;
+}
+
+/* Bootstrap le pone subrayado a los enlaces del pie de página */
+.redes a {
+    text-decoration: none;
+}
+
+
+/* ZONA BOOTSTRAP: fondo claro semitransparente para que
+   se lea bien sobre la foto de fondo */
+.zona-bootstrap {
+    background-color: var(--color-claro-transparente);
+    border-radius: 20px;
+    padding: 30px 0;
+    margin: 0 auto 40px;
+    max-width: 1200px;
+}
+
+/* Títulos de cada bloque (clase propia, no es de Bootstrap).
+   Les quitamos el recuadro y el subrayado que style.css pone
+   a todos los h3 (eso es para las tarjetas de marcas). */
+.titulo-bs {
+    color: var(--color-primario);
+    text-align: center;
+    font-size: 30px;
+    text-decoration: none;
+    border-style: none;
+    text-shadow: 1px 2px 4px var(--color-oscuro-sombra);
+    margin-bottom: 20px;
+}
+
+
+/* CARDS: colores de la paleta */
+.zona-bootstrap .card {
+    background-color: var(--color-claro);
+    border: 2px solid var(--color-primario);
+    border-radius: 15px;
+    overflow: hidden;        /* la foto respeta las esquinas redondeadas */
+}
+
+/* La foto de la card: quitamos el redondeo y la sombra
+   que style.css pone a todas las imágenes */
+.zona-bootstrap .card-img-top {
+    border-radius: 0;
+    box-shadow: none;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
+
+.zona-bootstrap .card-title {
+    color: var(--color-primario);
+    font-size: 22px;
+}
+
+
+/* BOTONES: Bootstrap 5.3 usa variables (--bs-...).
+   Las cambiamos para que usen los colores de nuestra paleta. */
+.zona-bootstrap .btn-primary {
+    --bs-btn-bg: var(--color-primario);
+    --bs-btn-border-color: var(--color-primario);
+    --bs-btn-hover-bg: var(--color-acento);
+    --bs-btn-hover-border-color: var(--color-acento);
+    --bs-btn-active-bg: var(--color-oscuro);
+    --bs-btn-active-border-color: var(--color-oscuro);
+}
+
+.zona-bootstrap .btn-outline-primary {
+    --bs-btn-color: var(--color-primario);
+    --bs-btn-border-color: var(--color-primario);
+    --bs-btn-hover-bg: var(--color-primario);
+    --bs-btn-hover-border-color: var(--color-primario);
+    --bs-btn-hover-color: var(--color-claro);
+    --bs-btn-active-bg: var(--color-acento);
+    --bs-btn-active-border-color: var(--color-acento);
+    --bs-btn-active-color: var(--color-claro);
+}
+
+.zona-bootstrap .btn-secondary {
+    --bs-btn-disabled-bg: var(--color-oscuro);
+    --bs-btn-disabled-border-color: var(--color-oscuro);
+}
+
+
+/* TABLA: cabecera oscura y filas cebra en violeta suave */
+.zona-bootstrap .table {
+    --bs-table-bg: var(--color-claro);
+    --bs-table-striped-bg: rgba(124, 58, 237, 0.10);
+    --bs-table-hover-bg: rgba(236, 72, 153, 0.20);
+    border: 2px solid var(--color-primario);
+}
+
+.zona-bootstrap .table thead th {
+    background-color: var(--color-oscuro);
+    color: var(--color-claro);
+}
