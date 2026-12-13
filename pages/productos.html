@@ -118,6 +118,10 @@
                 <div class="card-body">
                     <h3 class="card-title">Audífonos</h3>
                     <p class="card-text"><strong>Ofrecemos una amplia variedad de marcas y modelos</strong></p>
+                    <!-- BOTÓN QUE ABRE EL MODAL
+                         data-bs-toggle="modal" → abre una ventana modal.
+                         data-bs-target="#modalAudifonos" → indica cuál modal abre (por su id). -->
+                    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalAudifonos">Ver detalle</button>
                 </div>
             </div>
         </section>
@@ -128,6 +132,7 @@
                 <div class="card-body">
                     <h3 class="card-title">Parlantes</h3>
                     <p class="card-text"><strong>Ofrecemos una amplia variedad de marcas y modelos</strong></p>
+                    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalParlantes">Ver detalle</button>
                 </div>
             </div>
         </section>
@@ -138,6 +143,7 @@
                 <div class="card-body">
                     <h3 class="card-title">Micrófonos</h3>
                     <p class="card-text"><strong>Ofrecemos una amplia variedad de marcas y modelos</strong></p>
+                    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalMicrofonos">Ver detalle</button>
                 </div>
             </div>
         </section>
@@ -222,6 +228,83 @@
     </div>
 
 </main>
+
+    <!-- ============================================================
+         COMPONENTE: MODALES DE BOOTSTRAP (ventanas que se abren encima de la página)
+         modal fade → la ventana aparece con una animación suave.
+         modal-dialog-centered → la ventana queda centrada en la pantalla.
+         modal-header / modal-body / modal-footer → título, contenido y botones.
+         data-bs-dismiss="modal" → el botón cierra la ventana.
+         ============================================================ -->
+    <div class="modal fade" id="modalAudifonos" tabindex="-1" aria-labelledby="modalAudifonosTitulo" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 class="modal-title fs-4" id="modalAudifonosTitulo">Audífonos</h3>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body">
+                    <ul class="list-group list-group-flush mb-3">
+                        <li class="list-group-item">Over-ear: cubren toda la oreja, ideales para aislar el ruido.</li>
+                        <li class="list-group-item">In-ear: pequeños y livianos, perfectos para hacer deporte.</li>
+                        <li class="list-group-item">Con cancelación de ruido activa y batería de hasta 60 horas.</li>
+                    </ul>
+                    <p class="mb-0 fw-bold">Marcas: Sony, Bose, Sennheiser, Apple, Samsung y Xiaomi.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-primary" data-bs-dismiss="modal">Cerrar</button>
+                    <a href="contacto.html" class="btn btn-primary">Consultar precio</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalParlantes" tabindex="-1" aria-labelledby="modalParlantesTitulo" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 class="modal-title fs-4" id="modalParlantesTitulo">Parlantes</h3>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body">
+                    <ul class="list-group list-group-flush mb-3">
+                        <li class="list-group-item">Parlantes bluetooth portátiles y resistentes al agua.</li>
+                        <li class="list-group-item">Batería de 10 a 24 horas según el modelo.</li>
+                        <li class="list-group-item">Se pueden conectar dos parlantes para sonido estéreo.</li>
+                    </ul>
+                    <p class="mb-0 fw-bold">Marcas: JBL, Sony y Bose.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-primary" data-bs-dismiss="modal">Cerrar</button>
+                    <a href="contacto.html" class="btn btn-primary">Consultar precio</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalMicrofonos" tabindex="-1" aria-labelledby="modalMicrofonosTitulo" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 class="modal-title fs-4" id="modalMicrofonosTitulo">Micrófonos</h3>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body">
+                    <ul class="list-group list-group-flush mb-3">
+                        <li class="list-group-item">Micrófonos USB para clases virtuales y streaming.</li>
+                        <li class="list-group-item">Micrófonos de solapa inalámbricos para grabar videos.</li>
+                        <li class="list-group-item">Incluyen filtro antipop y soporte de escritorio.</li>
+                    </ul>
+                    <p class="mb-0 fw-bold">Marcas: HyperX, Rode y Boya.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-primary" data-bs-dismiss="modal">Cerrar</button>
+                    <a href="contacto.html" class="btn btn-primary">Consultar precio</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
 
 <!-- ============================================================
      PIE DE PÁGINA (el mismo en las 4 páginas)
