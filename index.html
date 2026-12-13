@@ -337,6 +337,83 @@
     </section>
 
 
+    <!-- ============================================================
+         PLUGIN DE JQUERY: TIMELINR (línea de tiempo "Nuestra historia")
+         #timeline → contenedor de la línea de tiempo.
+         #dates    → la lista de años (al hacer clic en uno, se mueve).
+         #issues   → la lista de historias: una por cada año, en el mismo orden.
+                     Cada historia tiene un div.historia con la foto y el texto.
+         #prev / #next → flechas para ir al año anterior o siguiente.
+         El plugin se activa en js/linea-tiempo.js
+         ============================================================ -->
+    <section class="container my-5" id="historia">
+        <div class="panel-claro p-4">
+            <h2 class="titulo-seccion mb-4">C. Nuestra historia</h2>
+
+            <div id="timeline">
+                <ul id="dates">
+                    <li><a href="#2020" class="selected">2020</a></li>
+                    <li><a href="#2021">2021</a></li>
+                    <li><a href="#2022">2022</a></li>
+                    <li><a href="#2024">2024</a></li>
+                    <li><a href="#2026">2026</a></li>
+                </ul>
+
+                <ul id="issues">
+                    <li id="2020" class="selected">
+                        <div class="historia">
+                            <img src="media/imagenes/audifono_skullcandy.jpg" alt="audífono con diadema gruesa y fondo negro">
+                            <div>
+                                <h3>Nacimos en Lima</h3>
+                                <p>Abrimos nuestra primera tienda en el Mall Aventura Santa Anita con solo dos marcas de audífonos.</p>
+                            </div>
+                        </div>
+                    </li>
+                    <li id="2021">
+                        <div class="historia">
+                            <img src="media/imagenes/audifono_samsung.jpg" alt="audífono rosado sobre libreta de apuntes">
+                            <div>
+                                <h3>Tienda en línea</h3>
+                                <p>Empezamos a vender por internet y por redes sociales para llegar a más clientes.</p>
+                            </div>
+                        </div>
+                    </li>
+                    <li id="2022">
+                        <div class="historia">
+                            <img src="media/imagenes/audifono_xiaomi.jpg" alt="audífonos negros con accesorios sobre fondo blanco">
+                            <div>
+                                <h3>Envíos a todo el Perú</h3>
+                                <p>Comenzamos los envíos a provincias en un plazo de 48 a 72 horas.</p>
+                            </div>
+                        </div>
+                    </li>
+                    <li id="2024">
+                        <div class="historia">
+                            <img src="media/imagenes/audifono_sennheiser.jpg" alt="audífonos rojo y negro con tela decorativa de fondo">
+                            <div>
+                                <h3>Servicio técnico</h3>
+                                <p>Abrimos nuestro taller de reparación y la garantía de 12 meses.</p>
+                            </div>
+                        </div>
+                    </li>
+                    <li id="2026">
+                        <div class="historia">
+                            <img src="media/imagenes/audifono_jbl.jpg" alt="audífonos anaranjados sobre equipo de sonido">
+                            <div>
+                                <h3>Nueve marcas</h3>
+                                <p>Hoy ofrecemos nueve marcas, parlantes y micrófonos, con ofertas cada mes.</p>
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+
+                <a href="#" id="prev" aria-label="Año anterior"><i class="fa-solid fa-chevron-left"></i></a>
+                <a href="#" id="next" aria-label="Año siguiente"><i class="fa-solid fa-chevron-right"></i></a>
+            </div>
+        </div>
+    </section>
+
+
     <!-- CAJA DE ÍCONOS + BOTÓN A PRODUCTOS
          d-flex flex-column align-items-center → uno debajo del otro y centrados.
          gap-4 → espacio entre la caja y el botón. -->
@@ -396,6 +473,12 @@
 <!-- JS DE BOOTSTRAP: va al final del body.
      Hace funcionar el menú hamburguesa, el dropdown y los demás componentes. -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- PLUGIN DE JQUERY: el ORDEN importa.
+     1° jQuery (una sola vez), 2° el plugin Timelinr, 3° nuestro archivo JS. -->
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/timelinr@1.0.2/js/jquery.timelinr-0.9.54.js"></script>
+<script src="js/linea-tiempo.js"></script>
 
 </body>
 </html>

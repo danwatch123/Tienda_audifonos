@@ -495,3 +495,144 @@ h1 {
 .accordion-button {
     font-weight: bold;
 }
+
+
+/* ------------------------------------------------------------
+   15. LÍNEA DE TIEMPO (plugin jQuery Timelinr)
+   El plugin mueve las listas #dates y #issues con márgenes;
+   overflow: hidden esconde lo que queda fuera del contenedor.
+   ------------------------------------------------------------ */
+#timeline {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    overflow: hidden;
+    overflow: clip;     /* además, evita que el navegador desplace la caja
+                           al hacer clic en un año que está en el borde */
+    position: relative;
+}
+
+/* LISTA DE AÑOS: en fila (float) y con una línea debajo */
+#dates {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 20px;
+    height: 60px;
+    border-bottom: 3px solid var(--color-primario);
+}
+
+#dates li {
+    float: left;
+    width: 110px;
+    height: 60px;
+    text-align: center;
+}
+
+#dates a {
+    font-family: var(--fuente-titulos);
+    font-size: 22px;
+    font-weight: bold;
+    line-height: 60px;
+    color: var(--color-oscuro);
+    text-decoration: none;
+    transition: font-size 0.3s ease, color 0.3s ease;
+}
+
+/* Año elegido: más grande y rosado */
+#dates a.selected {
+    font-size: 34px;
+    color: var(--color-acento);
+}
+
+/* LISTA DE HISTORIAS: también en fila, una al lado de otra */
+#issues {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+/* Cada historia: el plugin la mueve completa.
+   No lleva padding para que su ancho sea exacto (el plugin lo mide). */
+#issues li {
+    float: left;
+}
+
+/* Contenido de cada historia: foto y texto lado a lado */
+.historia {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    padding: 10px 60px;         /* espacio para las flechas */
+    min-height: 260px;
+}
+
+.historia img {
+    width: 40%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 15px;
+    box-shadow: 0 5px 12px var(--color-oscuro-sombra);
+}
+
+.historia h3 {
+    color: var(--color-primario);
+    font-family: var(--fuente-titulos);
+    font-weight: bold;
+}
+
+/* "Limpia" los float para que el contenedor mida bien su alto */
+#issues::after {
+    content: "";
+    display: block;
+    clear: both;
+}
+
+/* FLECHAS anterior / siguiente: redondas y a los costados */
+#prev,
+#next {
+    position: absolute;
+    top: 55%;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background-color: var(--color-primario);
+    color: var(--color-claro);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+}
+
+#prev {
+    left: 5px;
+}
+
+#next {
+    right: 5px;
+}
+
+#prev:hover,
+#next:hover {
+    background-color: var(--color-acento);
+}
+
+/* CELULAR: la foto arriba y el texto abajo */
+@media screen and (max-width: 576px) {
+    .historia {
+        flex-direction: column;
+        text-align: center;
+        padding: 10px 50px;
+    }
+    .historia img {
+        width: 100%;
+    }
+    #dates li {
+        width: 80px;
+    }
+    #dates a {
+        font-size: 18px;
+    }
+    #dates a.selected {
+        font-size: 26px;
+    }
+}
