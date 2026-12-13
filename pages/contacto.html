@@ -105,12 +105,21 @@
             </div>
         </div>
 
+        <!-- ============================================================
+             COMPONENTE: FORMULARIO CON VALIDACIÓN DE BOOTSTRAP
+             novalidate → apaga los globos de error del navegador, para que
+                          Bootstrap muestre sus propios mensajes.
+             needs-validation → nuestro archivo js/validacion.js busca esta clase.
+             invalid-feedback → mensaje en rojo si el campo está mal.
+             valid-feedback   → mensaje en verde si el campo está bien.
+             ============================================================ -->
+
         <!-- FORMULARIO DE CONTACTO CON CLASES DE BOOTSTRAP
              form-label → etiqueta. form-control → campo de texto.
              form-select → lista. form-check → radio o checkbox.
              row g-3 + col-md-6 → dos campos por fila desde tablet. -->
         <div class="col-12 col-lg-8">
-            <form class="formulario panel-claro p-4" name="formulario" method="post" action="">
+            <form class="formulario needs-validation panel-claro p-4" name="formulario" method="post" action="" novalidate>
 
                 <!-- FIELDSET: agrupa campos relacionados. LEGEND: título del grupo -->
                 <fieldset class="mb-4">
@@ -123,6 +132,8 @@
                             <input type="text" id="nombre" name="nombre" class="form-control"
                                    required minlength="3" maxlength="50"
                                    placeholder="Ingrese su nombre">
+                            <div class="invalid-feedback">Escribe tu nombre (de 3 a 50 letras).</div>
+                            <div class="valid-feedback">¡Se ve bien!</div>
                         </div>
 
                         <!-- CORREO: debe tener formato de correo -->
@@ -130,6 +141,7 @@
                             <label for="correo" class="form-label">Correo *</label>
                             <input type="email" id="correo" name="correo" class="form-control"
                                    required placeholder="nombre@dominio.com">
+                            <div class="invalid-feedback">Escribe un correo válido, por ejemplo: nombre@gmail.com</div>
                         </div>
 
                         <!-- CELULAR: pattern = 9 dígitos que empiecen con 9 -->
@@ -139,6 +151,7 @@
                                    required pattern="9[0-9]{8}"
                                    title="Debe tener 9 dígitos y empezar con 9"
                                    placeholder="999 999 999">
+                            <div class="invalid-feedback">El celular debe tener 9 dígitos y empezar con 9.</div>
                         </div>
 
                         <!-- NÚMERO: edad entre 18 y 55 -->
@@ -146,6 +159,7 @@
                             <label for="edad" class="form-label">Edad</label>
                             <input type="number" id="edad" name="edad" class="form-control"
                                    min="18" max="55" step="1">
+                            <div class="invalid-feedback">La edad debe estar entre 18 y 55 años.</div>
                         </div>
 
                         <!-- FECHA: solo fechas de 2026 -->
@@ -153,6 +167,7 @@
                             <label for="fecha" class="form-label">Fecha de visita</label>
                             <input type="date" id="fecha" name="fecha" class="form-control"
                                    min="2026-01-01" max="2026-12-31">
+                            <div class="invalid-feedback">Elige una fecha del año 2026.</div>
                         </div>
                     </div>
                 </fieldset>
@@ -171,6 +186,7 @@
                                 <option value="apple">Apple</option>
                                 <option value="samsung">Samsung</option>
                             </select>
+                            <div class="invalid-feedback">Elige una marca.</div>
                         </div>
 
                         <!-- SELECCIÓN ÚNICA (radio). form-check-inline → en una sola fila -->
@@ -213,9 +229,17 @@
                             <textarea id="mensaje" name="mensaje" rows="5" class="form-control"
                                       required minlength="10" maxlength="300"
                                       placeholder="Escriba su consulta"></textarea>
+                            <div class="invalid-feedback">Escribe tu consulta (mínimo 10 caracteres).</div>
                         </div>
                     </div>
                 </fieldset>
+
+                <!-- MENSAJE DE ÉXITO: está oculto (d-none) y js/validacion.js
+                     lo muestra cuando el formulario está completo y correcto.
+                     alert alert-success → componente "alerta" de Bootstrap. -->
+                <div class="alert alert-success d-none" id="mensajeEnviado" role="alert">
+                    <i class="fa-solid fa-circle-check"></i> ¡Gracias! Tu consulta fue enviada. Te responderemos pronto.
+                </div>
 
                 <!-- BOTONES DE BOOTSTRAP: enviar (principal) y limpiar (outline).
                      d-flex gap-2 justify-content-end → en fila, separados y a la derecha. -->
@@ -285,6 +309,10 @@
 <!-- JS DE BOOTSTRAP: va al final del body.
      Hace funcionar el menú hamburguesa, el dropdown y los demás componentes. -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- 1° jQuery (una sola vez), 2° nuestro archivo de validación -->
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="../js/validacion.js"></script>
 
 </body>
 </html>

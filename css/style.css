@@ -418,3 +418,80 @@ h1 {
         flex-direction: column;
     }
 }
+
+
+/* ------------------------------------------------------------
+   13. CAROUSEL DE BOOTSTRAP (portada)
+   ------------------------------------------------------------ */
+
+/* Marco del carrusel con la paleta */
+.carrusel-tienda {
+    border: 5px solid var(--color-primario);
+    border-radius: 20px;
+    overflow: hidden;   /* las fotos respetan las esquinas redondeadas */
+    box-shadow: 0 5px 15px var(--color-oscuro-sombra);
+}
+
+/* Fotos del carrusel: misma altura y sin deformarse */
+.carrusel-tienda .carousel-item img {
+    height: 450px;
+    object-fit: cover;
+}
+
+/* Texto encima de la foto con fondo oscuro semitransparente */
+.carrusel-tienda .carousel-caption {
+    background-color: rgba(30, 27, 75, 0.75);
+    border-radius: 15px;
+    padding: 10px 20px;
+    bottom: 40px;
+}
+
+.carrusel-tienda .carousel-caption h3 {
+    color: var(--color-acento);
+    font-family: var(--fuente-titulos);
+    font-weight: bold;
+}
+
+/* En celular las fotos son más bajas y el texto más pequeño */
+@media screen and (max-width: 576px) {
+    .carrusel-tienda .carousel-item img {
+        height: 260px;
+    }
+    .carrusel-tienda .carousel-caption p {
+        display: none;
+    }
+}
+
+
+/* ------------------------------------------------------------
+   14. MODAL Y ACORDEÓN CON LA PALETA
+   ------------------------------------------------------------ */
+
+/* Cabecera de las ventanas modales */
+.modal-header {
+    background-color: var(--color-oscuro);
+    color: var(--color-claro);
+}
+
+/* La X de cerrar en blanco para que se vea sobre el fondo oscuro */
+.modal-header .btn-close {
+    filter: invert(1);
+}
+
+.modal-content {
+    background-color: var(--color-claro);
+    border: 3px solid var(--color-primario);
+}
+
+/* Acordeón: la pregunta abierta con fondo violeta suave */
+.accordion {
+    --bs-accordion-active-bg: rgba(124, 58, 237, 0.15);
+    --bs-accordion-active-color: var(--color-primario);
+    --bs-accordion-bg: var(--color-claro);
+    --bs-accordion-border-color: var(--color-primario);
+    --bs-accordion-btn-focus-box-shadow: 0 0 0 0.2rem rgba(236, 72, 153, 0.25);
+}
+
+.accordion-button {
+    font-weight: bold;
+}
