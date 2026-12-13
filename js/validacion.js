@@ -11,21 +11,23 @@ $(document).ready(function () {
         /* checkValidity() revisa las reglas del HTML (required, pattern,
            minlength, min, max...) y devuelve true si TODO está bien. */
         if (this.checkValidity()) {
-            /* Todo correcto: mostramos el mensaje de éxito (quitamos d-none),
-               limpiamos el formulario y quitamos los colores de validación. */
-            $('#mensajeEnviado').removeClass('d-none');
+            /* Todo correcto: limpiamos el formulario, quitamos los colores
+               de validación y AVISAMOS que el formulario es válido.
+               trigger('formularioValido') → lanza un evento propio que
+               escucha js/alerta.js para mostrar la alerta de SweetAlert2. */
             this.reset();
             $(this).removeClass('was-validated');
+            $(this).trigger('formularioValido');
         } else {
-            /* Hay errores: escondemos el mensaje de éxito */
-            $('#mensajeEnviado').addClass('d-none');
-            /* was-validated → Bootstrap pinta de rojo los campos con error
-               (y muestra su invalid-feedback) y de verde los correctos. */
+            /* Hay errores: was-validated → Bootstrap pinta de rojo los campos
+               con error (y muestra su invalid-feedback) y de verde los correctos.
+               Luego avisamos que hay errores con otro evento propio. */
             $(this).addClass('was-validated');
+            $(this).trigger('formularioConErrores');
         }
     });
 
-    /* Al presionar "Limpiar" también se quitan los colores y el mensaje */
+    /* Al presionar "Limpiar" también se quitan los colores */
     $('.needs-validation').on('reset', function () {
         $(this).removeClass('was-validated');
     });
