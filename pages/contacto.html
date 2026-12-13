@@ -234,13 +234,6 @@
                     </div>
                 </fieldset>
 
-                <!-- MENSAJE DE ÉXITO: está oculto (d-none) y js/validacion.js
-                     lo muestra cuando el formulario está completo y correcto.
-                     alert alert-success → componente "alerta" de Bootstrap. -->
-                <div class="alert alert-success d-none" id="mensajeEnviado" role="alert">
-                    <i class="fa-solid fa-circle-check"></i> ¡Gracias! Tu consulta fue enviada. Te responderemos pronto.
-                </div>
-
                 <!-- BOTONES DE BOOTSTRAP: enviar (principal) y limpiar (outline).
                      d-flex gap-2 justify-content-end → en fila, separados y a la derecha. -->
                 <div class="d-flex gap-2 justify-content-end">
@@ -310,9 +303,13 @@
      Hace funcionar el menú hamburguesa, el dropdown y los demás componentes. -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 
-<!-- 1° jQuery (una sola vez), 2° nuestro archivo de validación -->
+<!-- SCRIPTS: el ORDEN importa.
+     1° jQuery (una sola vez), 2° el plugin SweetAlert2,
+     3° nuestro archivo de validación, 4° nuestro archivo de alertas. -->
 <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.26.24/dist/sweetalert2.all.min.js"></script>
 <script src="../js/validacion.js"></script>
+<script src="../js/alerta.js"></script>
 
 </body>
 </html>
