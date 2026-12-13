@@ -93,6 +93,59 @@
     </div>
 
 
+    <!-- ============================================================
+         COMPONENTE: CAROUSEL DE BOOTSTRAP (fotos que pasan solas)
+         data-bs-ride="carousel" → empieza a moverse solo al cargar.
+         carousel-indicators → las rayitas de abajo para elegir una foto.
+         carousel-item active → la foto que se ve primero.
+         carousel-caption → texto encima de la foto.
+         carousel-control-prev / next → flechas de anterior y siguiente.
+         ============================================================ -->
+    <section class="container my-5">
+        <div id="carruselNovedades" class="carousel slide carrusel-tienda" data-bs-ride="carousel">
+
+            <div class="carousel-indicators">
+                <button type="button" data-bs-target="#carruselNovedades" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Foto 1"></button>
+                <button type="button" data-bs-target="#carruselNovedades" data-bs-slide-to="1" aria-label="Foto 2"></button>
+                <button type="button" data-bs-target="#carruselNovedades" data-bs-slide-to="2" aria-label="Foto 3"></button>
+            </div>
+
+            <div class="carousel-inner">
+                <div class="carousel-item active" data-bs-interval="4000">
+                    <img src="media/imagenes/audifono_sony.jpg" class="d-block w-100" alt="audífono negro con fondo azul">
+                    <div class="carousel-caption">
+                        <h3>Novedades 2026</h3>
+                        <p>Los nuevos modelos con cancelación de ruido ya llegaron.</p>
+                    </div>
+                </div>
+                <div class="carousel-item" data-bs-interval="4000">
+                    <img src="media/imagenes/audifono_bose.jpg" class="d-block w-100" alt="audífonos color crema con luces de neón">
+                    <div class="carousel-caption">
+                        <h3>Ofertas del mes</h3>
+                        <p>Hasta 30 % de descuento en marcas seleccionadas.</p>
+                    </div>
+                </div>
+                <div class="carousel-item" data-bs-interval="4000">
+                    <img src="media/imagenes/audifono_apple.jpg" class="d-block w-100" alt="audífono blanco sobre fondo blanco">
+                    <div class="carousel-caption">
+                        <h3>Envío a todo el Perú</h3>
+                        <p>Recibe tu pedido en 24 a 72 horas.</p>
+                    </div>
+                </div>
+            </div>
+
+            <button class="carousel-control-prev" type="button" data-bs-target="#carruselNovedades" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Anterior</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#carruselNovedades" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Siguiente</span>
+            </button>
+        </div>
+    </section>
+
+
     <!-- VIDEOS: dos columnas en computadora (col-lg-6), una debajo de otra en celular (col-12) -->
     <section class="container my-5">
         <div class="panel-claro p-4">
