@@ -3,76 +3,114 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- DESCRIPCIÓN EN GOOGLE -->
     <meta name="description" content="Servicios de envío, reparación y garantía para tus audífonos.">
     <title>Servicios - Audífonos inalámbricos</title>
 
+    <!-- FAVICON -->
     <link rel="icon" type="image/png" href="../media/imagenes/favicon.jpg">
+
+    <!-- BOOTSTRAP 5.3 (CSS): va ANTES de nuestros CSS para que
+         nuestras reglas puedan cambiar sus colores -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+
     <!-- ÍCONOS: Font Awesome por CDN -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/all.min.css">
 
-    <!-- BOOTSTRAP 5.3 (solo en esta página).
-         Va ANTES de nuestros CSS para que nuestras reglas
-         puedan corregir lo que Bootstrap cambie. -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+    <!-- GOOGLE FONTS: Roboto para los títulos -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
 
     <!-- NUESTROS CSS -->
     <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="../css/style_servicios.css">
 </head>
 <body>
-    <!-- Encabezado: botonera + logotipo -->
-    <header class="encabezado">
-        <nav class="botonera">
-            <a href="../index.html">Inicio</a>
-            <a href="#">Planes</a>
-            <a href="contacto.html">Contacto</a>
-        </nav>
-        <img src="../media/imagenes/logotipo-auriculares_10250-2549.jpg" alt="Logotipo" class="logo">
-    </header>
 
-    <!-- Barra de menú -->
-    <nav class="menu-fijo menu-iconos">
-        <ul class="barra-principal">
-            <li><a href="../index.html"><i class="fa-solid fa-house"></i> Inicio</a></li>
-            <li><a href="productos.html"><i class="fa-solid fa-headphones"></i> Productos</a></li>
-            <li><a href="servicios.html">Servicios</a></li>
-            <li><a href="contacto.html">Contacto</a></li>
-        </ul>
-    </nav>
-
-    <!-- Contenido de la página -->
-    <section id="Servicios">
-        <h2>Nuestros servicios</h2>
-
-        <div class="lista">
-            <p>Lo que te ofrecemos:</p>
-            <i class="fa-solid fa-truck"></i> Envío a domicilio<br>
-            <i class="fa-solid fa-screwdriver-wrench"></i> Reparación de audífonos<br>
-            <i class="fa-solid fa-shield-halved"></i> Garantía de 12 meses<br>
-            <i class="fa-solid fa-headset"></i> Atención al cliente
-        </div>
-    </section>
-
-
-    <!-- ============================================================
-         ZONA MAQUETADA CON BOOTSTRAP
-         .container → caja centrada con márgenes a los lados.
-         ============================================================ -->
-    <div class="zona-bootstrap">
+<!-- ============================================================
+     NAVBAR DE BOOTSTRAP (la misma en las 4 páginas)
+     navbar-expand-lg → en computadora el menú se ve completo;
+                        en celular y tablet se esconde en el botón ☰.
+     sticky-top       → la barra se queda pegada arriba al hacer scroll.
+     data-bs-theme="dark" → Bootstrap usa colores claros para el texto.
+     ============================================================ -->
+<nav class="navbar navbar-expand-lg navbar-tienda sticky-top" data-bs-theme="dark">
     <div class="container">
 
+        <!-- MARCA: logo + nombre de la tienda -->
+        <a class="navbar-brand d-flex align-items-center gap-2" href="../index.html">
+            <img src="../media/imagenes/logotipo-auriculares_10250-2549.jpg" alt="logotipo de audífonos" class="logo-nav">
+            Tienda Audífonos
+        </a>
+
+        <!-- BOTÓN HAMBURGUESA ☰: solo aparece en pantallas pequeñas.
+             data-bs-toggle="collapse" → al hacer clic abre o cierra el menú.
+             data-bs-target="#menuPrincipal" → indica qué menú abre. -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal"
+                aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir menú">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- MENÚ que se esconde en celular (collapse).
+             ms-auto → empuja el menú a la derecha (margin-start: auto). -->
+        <div class="collapse navbar-collapse" id="menuPrincipal">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="../index.html"><i class="fa-solid fa-house"></i> Inicio</a>
+                </li>
+
+                <!-- DROPDOWN: menú desplegable con las categorías -->
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="fa-solid fa-headphones"></i> Productos
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="productos.html">Ver todos</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item" href="productos.html#audifonos">Audífonos</a></li>
+                        <li><a class="dropdown-item" href="productos.html#parlantes">Parlantes</a></li>
+                        <li><a class="dropdown-item" href="productos.html#microfonos">Micrófonos</a></li>
+                    </ul>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link active" aria-current="page" href="servicios.html"><i class="fa-solid fa-suitcase"></i> Servicios</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="contacto.html"><i class="fa-solid fa-phone"></i> Contacto</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<main class="container my-5">
+
+    <h2 class="titulo-seccion mb-4">Nuestros servicios</h2>
+
+    <!-- CAJA DE ÍCONOS: mx-auto la centra, mb-5 deja espacio abajo -->
+    <div class="lista mx-auto mb-5">
+        <p>Lo que te ofrecemos:</p>
+        <i class="fa-solid fa-truck"></i> Envío a domicilio<br>
+        <i class="fa-solid fa-screwdriver-wrench"></i> Reparación de audífonos<br>
+        <i class="fa-solid fa-shield-halved"></i> Garantía de 12 meses<br>
+        <i class="fa-solid fa-headset"></i> Atención al cliente
+    </div>
+
+
+    <div class="panel-claro p-4">
+
         <!-- 1) CARDS EN UNA CUADRÍCULA RESPONSIVE
-             .row → una fila de la cuadrícula.
-             g-4  → espacio entre columnas.
              col-12    → en celular cada card ocupa las 12 columnas (1 por fila).
              col-md-6  → desde tablet ocupa 6 de 12 (2 por fila).
              col-lg-4  → desde computadora ocupa 4 de 12 (3 por fila). -->
-        <h3 class="titulo-bs">Elige tu servicio</h3>
+        <h3 class="subtitulo-video mb-4">Elige tu servicio</h3>
         <div class="row g-4">
 
             <div class="col-12 col-md-6 col-lg-4">
                 <div class="card h-100">
-                    <img src="../media/imagenes/audifono_xiaomi.jpg" class="card-img-top" alt="audífonos negros con accesorios sobre fondo blanco">
+                    <img src="../media/imagenes/audifono_xiaomi.jpg" class="card-img-top foto" alt="audífonos negros con accesorios sobre fondo blanco">
                     <div class="card-body">
                         <h4 class="card-title"><i class="fa-solid fa-truck"></i> Envío a domicilio</h4>
                         <p class="card-text">Llevamos tu pedido a Lima y provincias. Recíbelo en 24 a 72 horas.</p>
@@ -83,7 +121,7 @@
 
             <div class="col-12 col-md-6 col-lg-4">
                 <div class="card h-100">
-                    <img src="../media/imagenes/audifono_sennheiser.jpg" class="card-img-top" alt="audífonos rojo y negro con tela decorativa de fondo">
+                    <img src="../media/imagenes/audifono_sennheiser.jpg" class="card-img-top foto" alt="audífonos rojo y negro con tela decorativa de fondo">
                     <div class="card-body">
                         <h4 class="card-title"><i class="fa-solid fa-screwdriver-wrench"></i> Reparación</h4>
                         <p class="card-text">Revisamos y reparamos tus audífonos: batería, almohadillas y conexión.</p>
@@ -94,7 +132,7 @@
 
             <div class="col-12 col-md-6 col-lg-4">
                 <div class="card h-100">
-                    <img src="../media/imagenes/audifono_samsung.jpg" class="card-img-top" alt="audífono rosado sobre libreta de apuntes">
+                    <img src="../media/imagenes/audifono_samsung.jpg" class="card-img-top foto" alt="audífono rosado sobre libreta de apuntes">
                     <div class="card-body">
                         <h4 class="card-title"><i class="fa-solid fa-shield-halved"></i> Garantía</h4>
                         <p class="card-text">Todos nuestros productos tienen 12 meses de garantía por fallas de fábrica.</p>
@@ -111,11 +149,8 @@
              col-lg-8 / col-lg-4 → en computadora, la tabla ocupa 8 y los botones 4. -->
         <div class="row g-4 mt-4">
 
-            <!-- TABLA DE BOOTSTRAP
-                 .table-responsive → si no cabe, se desliza de lado.
-                 .table-striped → filas cebra. .table-hover → resalta la fila con el mouse. -->
             <div class="col-12 col-lg-8">
-                <h3 class="titulo-bs">Tarifas</h3>
+                <h3 class="subtitulo-video mb-3">Tarifas</h3>
                 <div class="table-responsive">
                     <table class="table table-striped table-hover align-middle">
                         <thead>
@@ -157,12 +192,11 @@
             </div>
 
             <!-- BOTONES CON VARIANTES
-                 btn-primary → botón principal (relleno).
-                 btn-outline-primary → solo borde.
-                 disabled → estado desactivado (no se puede hacer clic).
-                 btn-group → varios botones pegados como un grupo. -->
+                 btn-primary → botón principal. btn-outline-primary → solo borde.
+                 disabled → estado desactivado. btn-group → botones pegados como grupo.
+                 d-grid gap-2 → los botones ocupan todo el ancho, uno debajo de otro. -->
             <div class="col-12 col-lg-4">
-                <h3 class="titulo-bs">Agenda tu servicio</h3>
+                <h3 class="subtitulo-video mb-3">Agenda tu servicio</h3>
                 <div class="d-grid gap-2">
                     <button type="button" class="btn btn-primary">Solicitar servicio</button>
                     <button type="button" class="btn btn-outline-primary">Hablar con un asesor</button>
@@ -178,21 +212,50 @@
             </div>
 
         </div>
-
-    </div>
     </div>
 
+</main>
 
-    <!-- PIE DE PÁGINA: el mismo de la portada -->
-    <footer>
-        <ul class="redes">
-            <li><a href="https://facebook.com/miaudífono" target="_blank" rel="noopener"><i class="fa-brands fa-facebook"></i>Facebook</a></li>
-            <li><a href="https://instagram.com/miaudífono" target="_blank" rel="noopener"><i class="fa-brands fa-instagram"></i>Instagram</a></li>
-            <li><a href="mailto:dfasabih@gmail.com" rel="noopener"><i class="fa-solid fa-envelope"></i>Correo</a></li>
-        </ul>
-    </footer>
+<!-- ============================================================
+     PIE DE PÁGINA (el mismo en las 4 páginas)
+     Cuadrícula: en celular las 3 columnas van una debajo de otra
+     (col-12); desde tablet van en una sola fila (col-md-4).
+     ============================================================ -->
+<footer class="pie-pagina mt-5">
+    <div class="container py-4">
+        <div class="row g-3 align-items-center">
 
-    <!-- JS DE BOOTSTRAP: va al final del body -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+            <div class="col-12 col-md-4 text-center text-md-start">
+                <strong>Tienda Audífonos</strong><br>
+                <small>Lima, Perú · Lunes a sábado, 9:00 a 18:00</small>
+            </div>
+
+            <div class="col-12 col-md-4">
+                <!-- list-unstyled → quita las viñetas.
+                     d-flex + justify-content-center + gap-3 → íconos en fila, centrados y separados. -->
+                <ul class="redes list-unstyled d-flex justify-content-center gap-3 mb-0">
+                    <li><a href="https://facebook.com/miaudífono" target="_blank" rel="noopener"><i class="fa-brands fa-facebook"></i>Facebook</a></li>
+                    <li><a href="https://instagram.com/miaudífono" target="_blank" rel="noopener"><i class="fa-brands fa-instagram"></i>Instagram</a></li>
+                    <li><a href="mailto:dfasabih@gmail.com"><i class="fa-solid fa-envelope"></i>Correo</a></li>
+                </ul>
+            </div>
+
+            <div class="col-12 col-md-4 text-center text-md-end">
+                <small>&copy; 2026 Tienda Audífonos · Proyecto de Diseño y Desarrollo Web</small>
+            </div>
+
+        </div>
+    </div>
+</footer>
+
+<!-- BOTÓN FLOTANTE: vuelve arriba de la página -->
+<a href="#" class="boton-flotante" aria-label="Volver arriba">
+    <i class="fa-solid fa-arrow-up"></i>
+</a>
+
+<!-- JS DE BOOTSTRAP: va al final del body.
+     Hace funcionar el menú hamburguesa, el dropdown y los demás componentes. -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
 </body>
 </html>

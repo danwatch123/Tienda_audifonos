@@ -4,260 +4,345 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- DESCRIPCIÓN EN GOOGLE -->
-    <meta name="description" content="Tienda de artículos y dispositivos electrónicos dirigidos a la reprodducción de videio y audio, con numerosas marcas, ofertas, novedades cada mes, nuevos ingresos de modelos cada semana, importaciones de China, sorteos y promociones ">
+    <meta name="description" content="Tienda de artículos y dispositivos electrónicos dirigidos a la reproducción de video y audio, con numerosas marcas, ofertas, novedades cada mes, nuevos ingresos de modelos cada semana, importaciones de China, sorteos y promociones">
     <title>Dispositivos: audífonos inalámbricos</title>
-    
+
     <!-- FAVICON -->
     <link rel="icon" type="image/png" href="media/imagenes/favicon.jpg">
 
-    <!-- ÍCONOS: Font Awesome por CDN (se carga desde internet, ya no se necesita la carpeta de 47 MB) -->
+    <!-- BOOTSTRAP 5.3 (CSS): va ANTES de nuestros CSS para que
+         nuestras reglas puedan cambiar sus colores -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+
+    <!-- ÍCONOS: Font Awesome por CDN -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/all.min.css">
-    
-    <!-- ESTILOS -->
-    <link rel="stylesheet" href="css/style.css">
-    
-    <!-- GOOGLE FONTS -->
+
+    <!-- GOOGLE FONTS: Roboto para los títulos -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Average&family=Fascinate+Inline&family=Quattrocento:wght@400;700&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
 
+    <!-- NUESTROS CSS -->
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-<header class="encabezado">
-    <!-- Botonera -->
-    <nav class="botonera">
-        <a href="#">Inicio</a>
-        <a href="#">Planes</a>
-        <a href="#">Contacto</a>
-    </nav>
+<!-- ============================================================
+     NAVBAR DE BOOTSTRAP (la misma en las 4 páginas)
+     navbar-expand-lg → en computadora el menú se ve completo;
+                        en celular y tablet se esconde en el botón ☰.
+     sticky-top       → la barra se queda pegada arriba al hacer scroll.
+     data-bs-theme="dark" → Bootstrap usa colores claros para el texto.
+     ============================================================ -->
+<nav class="navbar navbar-expand-lg navbar-tienda sticky-top" data-bs-theme="dark">
+    <div class="container">
 
-<!-- logotipo -->
-    <img src="media/imagenes/logotipo-auriculares_10250-2549.jpg" alt="logotipo de audífonos en base a un dibujo en forma de silueta" class="logo">
-</header>
+        <!-- MARCA: logo + nombre de la tienda -->
+        <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+            <img src="media/imagenes/logotipo-auriculares_10250-2549.jpg" alt="logotipo de audífonos" class="logo-nav">
+            Tienda Audífonos
+        </a>
 
+        <!-- BOTÓN HAMBURGUESA ☰: solo aparece en pantallas pequeñas.
+             data-bs-toggle="collapse" → al hacer clic abre o cierra el menú.
+             data-bs-target="#menuPrincipal" → indica qué menú abre. -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal"
+                aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir menú">
+            <span class="navbar-toggler-icon"></span>
+        </button>
 
+        <!-- MENÚ que se esconde en celular (collapse).
+             ms-auto → empuja el menú a la derecha (margin-start: auto). -->
+        <div class="collapse navbar-collapse" id="menuPrincipal">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                    <a class="nav-link active" aria-current="page" href="index.html"><i class="fa-solid fa-house"></i> Inicio</a>
+                </li>
 
-<!-- Barra de manú -->  
-<nav class="menu-fijo menu-iconos">
-    <ul class="barra-principal">
-        <li>
-            <a href="index.html"><i class="fa-solid fa-house"></i>Inicio</a>
-            <ul class="sub-barra">
-                <li><a href="#">Quiénes somos</a></li>
-                <li><a href="#">Misión</a></li>
-                <li><a href="#">Visión</a></li>
+                <!-- DROPDOWN: menú desplegable con las categorías -->
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="fa-solid fa-headphones"></i> Productos
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="pages/productos.html">Ver todos</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item" href="pages/productos.html#audifonos">Audífonos</a></li>
+                        <li><a class="dropdown-item" href="pages/productos.html#parlantes">Parlantes</a></li>
+                        <li><a class="dropdown-item" href="pages/productos.html#microfonos">Micrófonos</a></li>
+                    </ul>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="pages/servicios.html"><i class="fa-solid fa-suitcase"></i> Servicios</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="pages/contacto.html"><i class="fa-solid fa-phone"></i> Contacto</a>
+                </li>
             </ul>
-        </li>
-            
-        <li><a href="pages/productos.html"><i class="fa-solid fa-headphones"></i>Productos</a>
-            <ul class="sub-barra">
-                <li><a href="#">Audífonos</a></li>
-                <li><a href="#">Parlantes</a></li>
-                <li><a href="#">Micrófonos</a></li>
-            </ul>
-        </li>
-        <li><a href="pages/servicios.html"><i class="fa-solid fa-suitcase"></i>Servicios</a>
-            <ul class="sub-barra">
-                <li><a href="#">Delivery</a></li>
-                <li><a href="#">Asesoría técnica</a></li>
-                <li><a href="#">Garantía</a></li>
-            </ul>
-        </li>
-        <li><a href="pages/contacto.html"><i class="fa-solid fa-phone"></i>Contacto</a>
-            <ul class="sub-barra">
-                <li><a href="#">Tiendas</a></li>
-                <li><a href="#">Central</a></li>
-                <li><a href="#">Whatsapp</a></li>
-            </ul>
-        </li>
-    </ul>
+        </div>
+    </div>
 </nav>
 
+<main>
 
-<!-- Lista con viñetas -->
-<!-- <aside>
-    <ul>
-        <li><a href="#">Quiénes somos</a></li>
-        <li><a href="#">Locales</a></li>
-        <li><a href="#">Compra online</a></li>
-    </ul>
-</aside> -->
-
-<main> 
-
-<!-- TÍTULO GRANDE: AUDÍFONOS -->
-<div id="dispositivos1">
-<h1>Audífonos</h1>
-</div>
-
-<!-- VIDEOS -->
-<section class="seccion-video">
-    <h2>Conoce nuestros audífonos</h2>
-    <video controls loop autoplay muted poster="media/imagenes/poster.png" class="video">
-        <source src="media/9130365-sd_960_540_30fps.mp4" type="video/mp4">
-    </video>
-
-    <h3 class="subtitulo-video">Mejores audífonos bluetooth calidad precio 2026</h3>
-        <iframe class="video-youtube"
-                src="https://youtube.com/embed/o5nXd258aPs"
-                title="Mejores audífonos 2026"
-                allow="autoplay; fullscreen"
-                allowfullscreen>
-        </iframe>
-</section>
+    <!-- TÍTULO GRANDE: AUDÍFONOS
+         text-center → centra el texto. py-3 → espacio arriba y abajo. mb-0 → sin margen abajo. -->
+    <div id="dispositivos1" class="text-center py-3">
+        <h1 class="mb-0">Audífonos</h1>
+    </div>
 
 
-<!-- CAJA DE FOTOS CON AUDÍFONOS: MARCAS -->
-    <h2>A.Marcas</h2>
-    <div class="contenedor-flex">
-        <div class="contenedor">
-        <h3>1.Sony</h3>
-            <p class="textocolor caja">Ventaja: audífonos <strong>con cancelación de ruido</strong></p>
-            <hr>
-            <p><small>Características: <span class="resaltado">audífonos con cancelación de ruido</span></small></p>
-            <img src="media/imagenes/audifono_sony.jpg" alt="audífono negro con fondo azul" class="foto">
-        </div>
-        
-        <div class="contenedor">
-        <h3>2.Skullcandy</h3>
-            <p class="textocolor caja">Ventaja: audífonos <strong>con bajos mejorados</strong></p>
-            <hr>
-            <p><small>Características: <span class="resaltado">audífonos con cancelación de ruido</span></small></p>
-            <img src="media/imagenes/audifono_skullcandy.jpg" alt="audífono con diadema gruesa y fondo negro" class="foto">
-        </div>
-        
-        <div class="contenedor">
-        <h3>3.Huawei</h3>
-            <p class="textocolor caja">Ventaja: audífonos <strong>con sonido atmosférico</strong></p>
-            <hr>
-            <p><small>Características: <span class="resaltado">audífonos con cancelación de ruido</span></small></p>
-            <img src="media/imagenes/audifono_huawey.jpg" alt="audífono cromado sobre escritorio" class="foto">
-        </div>
+    <!-- VIDEOS: dos columnas en computadora (col-lg-6), una debajo de otra en celular (col-12) -->
+    <section class="container my-5">
+        <div class="panel-claro p-4">
+            <h2 class="titulo-seccion mb-4">Conoce nuestros audífonos</h2>
 
-        <div class="contenedor">
-        <h3>4.Samsung</h3>
-            <p class="textocolor caja">Ventaja: mejores ofertas, <strong>calidad y garantía</strong></p>
-            <hr>
-            <p><small>Características: <span class="resaltado">audífonos con cancelación de ruido</span></small></p>
-            <img src="media/imagenes/audifono_samsung.jpg" alt="audífono rosado sobre libreta de apuntes" class="foto">
-        </div>
-        
-        <div class="contenedor">
-        <h3>5.Apple</h3>
-            <p class="textocolor caja">Ventaja: mayor variedad de <strong>productos disponibles</strong></p>
-            <hr>
-            <p><small>Características: <span class="resaltado">audífonos con cancelación de ruido</span></small></p>
-            <img src="media/imagenes/audifono_apple.jpg" alt="audífono blanco sobre fondo blanco" class="foto">
-        </div>
-        
-        <div class="contenedor">
-        <h3>6.JBL</h3>
-            <p class="textocolor caja">Ventajas: productos <strong>y sin error de fábrica</strong></p>
-            <hr>
-            <p><small>Características: <span class="resaltado">audífonos con cancelación de ruido</span></small></p>
-            <img src="media/imagenes/audifono_jbl.jpg" alt="audífonos anaranjados sobre equipo de sonido" class="foto">
-        </div>
-    
-        <div class="contenedor">
-        <h3>7.Xiaomi</h3>
-            <p class="textocolor caja">Ventaja: mejores ofertas, <strong>calidad y garantía</strong></p>
-            <hr>
-            <p><small>Características: <span class="resaltado">audífonos con cancelación de ruido</span></small></p>
-            <img src="media/imagenes/audifono_xiaomi.jpg" alt="audífonos negros con accesorios sobre fondo blanco" class="foto">
-        </div>
-        
-        <div class="contenedor">
-        <h3>8.Bose</h3>
-            <p class="textocolor caja">Ventaja: mayor variedad <strong>de productos disponibles</strong></p>
-            <hr>
-            <p><small>Características: <span class="resaltado">audífonos con cancelación de ruido</span></small></p>
-            <img src="media/imagenes/audifono_bose.jpg" alt="audífonos color crema con luces de neón en el fondo" class="foto">
-        </div>
-        
-        <div class="contenedor">
-        <h3>9.Sennheiser</h3>
-            <p class="textocolor caja">Ventajas: productos <strong>y sin error de fábrica</strong></p>
-            <hr>
-            <p><small>Características: <span class="resaltado">audífonos con cancelación de ruido</span></small></p>
-            <img src="media/imagenes/audifono_sennheiser.jpg" alt="audífonos rojo y negro con tela decorativa de fondo" class="foto">
-        </div>
-    </div> 
+            <div class="row g-4 align-items-center">
+                <div class="col-12 col-lg-6">
+                    <video controls loop autoplay muted poster="media/imagenes/poster.png" class="video">
+                        <source src="media/9130365-sd_960_540_30fps.mp4" type="video/mp4">
+                    </video>
+                </div>
 
-    <!-- CSS AVANZADO: ZONA CON GRID + DEGRADADO + ÍCONO SVG -->
-    <section class="zona-grid">
-        <h2>
-            <!-- ÍCONO SVG: dibujado con código (no es una imagen ni Font Awesome).
-                 viewBox: área de dibujo de 64 x 64.
-                 path: la diadema (un arco). rect: las dos almohadillas.
-                 currentColor: toma el color del texto del h2. -->
-            <svg class="icono-svg" viewBox="0 0 64 64" aria-hidden="true">
-                <path d="M10 40 V32 a22 22 0 0 1 44 0 V40" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
-                <rect x="5" y="36" width="15" height="22" rx="6" fill="currentColor"/>
-                <rect x="44" y="36" width="15" height="22" rx="6" fill="currentColor"/>
-            </svg>
-            B.¿Por qué elegirnos?
-        </h2>
-
-        <!-- Contenedor GRID: sus hijos (.beneficio) se acomodan en filas y columnas -->
-        <div class="grid-beneficios">
-            <div class="beneficio">
-                <i class="fa-solid fa-truck"></i>
-                <h4>Envío a domicilio</h4>
-                <p>Llevamos tu pedido hasta tu casa</p>
-            </div>
-            <div class="beneficio">
-                <i class="fa-solid fa-shield-halved"></i>
-                <h4>Garantía</h4>
-                <p>12 meses en todos los productos</p>
-            </div>
-            <div class="beneficio">
-                <i class="fa-solid fa-screwdriver-wrench"></i>
-                <h4>Asesoría técnica</h4>
-                <p>Te ayudamos a elegir y reparar</p>
-            </div>
-            <div class="beneficio">
-                <i class="fa-solid fa-tags"></i>
-                <h4>Ofertas</h4>
-                <p>Promociones y sorteos cada mes</p>
-            </div>
-            <!-- Esta tarjeta ocupa toda la fila (grid-column: 1 / -1) -->
-            <div class="beneficio beneficio-ancho">
-                <i class="fa-solid fa-headset"></i>
-                <h4>Atención al cliente</h4>
-                <p>Lunes a sábado, de 9:00 a 18:00</p>
+                <div class="col-12 col-lg-6">
+                    <h3 class="subtitulo-video mb-3">Mejores audífonos bluetooth calidad precio 2026</h3>
+                    <!-- ratio ratio-16x9 → utility de Bootstrap: el video de YouTube
+                         mantiene la proporción 16:9 en cualquier pantalla -->
+                    <div class="ratio ratio-16x9">
+                        <iframe src="https://youtube.com/embed/o5nXd258aPs"
+                                title="Mejores audífonos 2026"
+                                allow="autoplay; fullscreen"
+                                allowfullscreen></iframe>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
 
-    <!-- CAJA VERDE CON ÍCONOS -->
-    <div class="lista">
-        <p><strong>Los mejores audífonos:</strong> </p>
-        <i class="fa-solid fa-ear-listen"></i> Nuevos modelos<br />
-        <i class="fa-regular fa-headphones"></i> Ofertas<br /> 
-        <i class="fa-solid fa-headset"></i> Promociones <br />
-        <i class="fa-solid fa-headphones"></i> Locales <br />
-        <i class="fa-solid fa-envelope"></i> dfasabih@gmail.com <br />
-    </div>
-    
-    <!-- BOTÓN QUE CONECTA CON PÁGINA PRODUCTOS  -->
-    <a class="hiper" href="pages/productos.html">Ver productos</a>   
-    
-    <footer>
-        <ul class="redes">
-            <li><a href="https://facebook.com/miaudífono" target="_blank" rel="noopener"><i class="fa-brands fa-facebook"></i>Facebook</a></li>
-            <li><a href="https://instagram.com/miaudífono" target="_blank" rel="noopener"><i class="fa-brands fa-instagram"></i>Instagram</a></li>
-            <li><a href="mailto:dfasabih@gmail.com" rel="noopener"><i class="fa-solid fa-envelope"></i>Correo</a></li>
-        </ul>
+
+    <!-- MARCAS: CARDS DE BOOTSTRAP EN UNA CUADRÍCULA
+         row-cols-1    → en celular, 1 card por fila.
+         row-cols-sm-2 → desde 576px, 2 por fila.
+         row-cols-lg-3 → desde 992px, 3 por fila.
+         g-4           → espacio entre las cards. -->
+    <section class="container my-5" id="marcas">
+        <h2 class="titulo-seccion mb-4">A. Marcas</h2>
+
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4">
+            <!-- CARD: foto arriba (card-img-top) y texto en card-body.
+                 h-100 → todas las cards de la fila con la misma altura. -->
+            <div class="col">
+                <div class="card h-100">
+                    <img src="media/imagenes/audifono_sony.jpg" alt="audífono negro con fondo azul" class="card-img-top foto">
+                    <div class="card-body">
+                        <h3 class="card-title h4">1.Sony</h3>
+                        <p class="card-text">Ventaja: audífonos <strong>con cancelación de ruido</strong></p>
+                        <hr>
+                        <p class="card-text"><small>Características: <span class="resaltado">audífonos con cancelación de ruido</span></small></p>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card h-100">
+                    <img src="media/imagenes/audifono_skullcandy.jpg" alt="audífono con diadema gruesa y fondo negro" class="card-img-top foto">
+                    <div class="card-body">
+                        <h3 class="card-title h4">2.Skullcandy</h3>
+                        <p class="card-text">Ventaja: audífonos <strong>con bajos mejorados</strong></p>
+                        <hr>
+                        <p class="card-text"><small>Características: <span class="resaltado">audífonos con cancelación de ruido</span></small></p>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card h-100">
+                    <img src="media/imagenes/audifono_huawey.jpg" alt="audífono cromado sobre escritorio" class="card-img-top foto">
+                    <div class="card-body">
+                        <h3 class="card-title h4">3.Huawei</h3>
+                        <p class="card-text">Ventaja: audífonos <strong>con sonido atmosférico</strong></p>
+                        <hr>
+                        <p class="card-text"><small>Características: <span class="resaltado">audífonos con cancelación de ruido</span></small></p>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card h-100">
+                    <img src="media/imagenes/audifono_samsung.jpg" alt="audífono rosado sobre libreta de apuntes" class="card-img-top foto">
+                    <div class="card-body">
+                        <h3 class="card-title h4">4.Samsung</h3>
+                        <p class="card-text">Ventaja: mejores ofertas, <strong>calidad y garantía</strong></p>
+                        <hr>
+                        <p class="card-text"><small>Características: <span class="resaltado">audífonos con cancelación de ruido</span></small></p>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card h-100">
+                    <img src="media/imagenes/audifono_apple.jpg" alt="audífono blanco sobre fondo blanco" class="card-img-top foto">
+                    <div class="card-body">
+                        <h3 class="card-title h4">5.Apple</h3>
+                        <p class="card-text">Ventaja: mayor variedad de <strong>productos disponibles</strong></p>
+                        <hr>
+                        <p class="card-text"><small>Características: <span class="resaltado">audífonos con cancelación de ruido</span></small></p>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card h-100">
+                    <img src="media/imagenes/audifono_jbl.jpg" alt="audífonos anaranjados sobre equipo de sonido" class="card-img-top foto">
+                    <div class="card-body">
+                        <h3 class="card-title h4">6.JBL</h3>
+                        <p class="card-text">Ventajas: productos <strong>y sin error de fábrica</strong></p>
+                        <hr>
+                        <p class="card-text"><small>Características: <span class="resaltado">audífonos con cancelación de ruido</span></small></p>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card h-100">
+                    <img src="media/imagenes/audifono_xiaomi.jpg" alt="audífonos negros con accesorios sobre fondo blanco" class="card-img-top foto">
+                    <div class="card-body">
+                        <h3 class="card-title h4">7.Xiaomi</h3>
+                        <p class="card-text">Ventaja: mejores ofertas, <strong>calidad y garantía</strong></p>
+                        <hr>
+                        <p class="card-text"><small>Características: <span class="resaltado">audífonos con cancelación de ruido</span></small></p>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card h-100">
+                    <img src="media/imagenes/audifono_bose.jpg" alt="audífonos color crema con luces de neón en el fondo" class="card-img-top foto">
+                    <div class="card-body">
+                        <h3 class="card-title h4">8.Bose</h3>
+                        <p class="card-text">Ventaja: mayor variedad <strong>de productos disponibles</strong></p>
+                        <hr>
+                        <p class="card-text"><small>Características: <span class="resaltado">audífonos con cancelación de ruido</span></small></p>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card h-100">
+                    <img src="media/imagenes/audifono_sennheiser.jpg" alt="audífonos rojo y negro con tela decorativa de fondo" class="card-img-top foto">
+                    <div class="card-body">
+                        <h3 class="card-title h4">9.Sennheiser</h3>
+                        <p class="card-text">Ventajas: productos <strong>y sin error de fábrica</strong></p>
+                        <hr>
+                        <p class="card-text"><small>Características: <span class="resaltado">audífonos con cancelación de ruido</span></small></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- CSS AVANZADO: ZONA CON GRID + DEGRADADO + ÍCONO SVG -->
+    <section class="container my-5">
+        <div class="zona-grid">
+            <h2 class="mb-4">
+                <!-- ÍCONO SVG: dibujado con código (no es una imagen ni Font Awesome).
+                     viewBox: área de dibujo de 64 x 64.
+                     path: la diadema (un arco). rect: las dos almohadillas.
+                     currentColor: toma el color del texto del h2. -->
+                <svg class="icono-svg" viewBox="0 0 64 64" aria-hidden="true">
+                    <path d="M10 40 V32 a22 22 0 0 1 44 0 V40" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+                    <rect x="5" y="36" width="15" height="22" rx="6" fill="currentColor"/>
+                    <rect x="44" y="36" width="15" height="22" rx="6" fill="currentColor"/>
+                </svg>
+                B. ¿Por qué elegirnos?
+            </h2>
+
+            <!-- Contenedor GRID (CSS propio): sus hijos se acomodan en filas y columnas -->
+            <div class="grid-beneficios">
+                <div class="beneficio">
+                    <i class="fa-solid fa-truck"></i>
+                    <h4>Envío a domicilio</h4>
+                    <p class="mb-0">Llevamos tu pedido hasta tu casa</p>
+                </div>
+                <div class="beneficio">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <h4>Garantía</h4>
+                    <p class="mb-0">12 meses en todos los productos</p>
+                </div>
+                <div class="beneficio">
+                    <i class="fa-solid fa-screwdriver-wrench"></i>
+                    <h4>Asesoría técnica</h4>
+                    <p class="mb-0">Te ayudamos a elegir y reparar</p>
+                </div>
+                <div class="beneficio">
+                    <i class="fa-solid fa-tags"></i>
+                    <h4>Ofertas</h4>
+                    <p class="mb-0">Promociones y sorteos cada mes</p>
+                </div>
+                <!-- Esta tarjeta ocupa toda la fila (grid-column: 1 / -1) -->
+                <div class="beneficio beneficio-ancho">
+                    <i class="fa-solid fa-headset"></i>
+                    <h4>Atención al cliente</h4>
+                    <p class="mb-0">Lunes a sábado, de 9:00 a 18:00</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- CAJA DE ÍCONOS + BOTÓN A PRODUCTOS
+         d-flex flex-column align-items-center → uno debajo del otro y centrados.
+         gap-4 → espacio entre la caja y el botón. -->
+    <section class="container my-5 d-flex flex-column align-items-center gap-4">
+        <div class="lista">
+            <p><strong>Los mejores audífonos:</strong></p>
+            <i class="fa-solid fa-ear-listen"></i> Nuevos modelos<br>
+            <i class="fa-regular fa-headphones"></i> Ofertas<br>
+            <i class="fa-solid fa-headset"></i> Promociones<br>
+            <i class="fa-solid fa-headphones"></i> Locales<br>
+            <i class="fa-solid fa-envelope"></i> dfasabih@gmail.com
+        </div>
+
+        <!-- BOTÓN DE BOOTSTRAP: btn btn-primary btn-lg (botón principal grande) -->
+        <a class="btn btn-primary btn-lg rounded-pill px-5" href="pages/productos.html">Ver productos</a>
+    </section>
 
 </main>
 
+<!-- ============================================================
+     PIE DE PÁGINA (el mismo en las 4 páginas)
+     Cuadrícula: en celular las 3 columnas van una debajo de otra
+     (col-12); desde tablet van en una sola fila (col-md-4).
+     ============================================================ -->
+<footer class="pie-pagina mt-5">
+    <div class="container py-4">
+        <div class="row g-3 align-items-center">
 
-    </footer>
+            <div class="col-12 col-md-4 text-center text-md-start">
+                <strong>Tienda Audífonos</strong><br>
+                <small>Lima, Perú · Lunes a sábado, 9:00 a 18:00</small>
+            </div>
 
-<a href="#" class="boton-flotante">
+            <div class="col-12 col-md-4">
+                <!-- list-unstyled → quita las viñetas.
+                     d-flex + justify-content-center + gap-3 → íconos en fila, centrados y separados. -->
+                <ul class="redes list-unstyled d-flex justify-content-center gap-3 mb-0">
+                    <li><a href="https://facebook.com/miaudífono" target="_blank" rel="noopener"><i class="fa-brands fa-facebook"></i>Facebook</a></li>
+                    <li><a href="https://instagram.com/miaudífono" target="_blank" rel="noopener"><i class="fa-brands fa-instagram"></i>Instagram</a></li>
+                    <li><a href="mailto:dfasabih@gmail.com"><i class="fa-solid fa-envelope"></i>Correo</a></li>
+                </ul>
+            </div>
+
+            <div class="col-12 col-md-4 text-center text-md-end">
+                <small>&copy; 2026 Tienda Audífonos · Proyecto de Diseño y Desarrollo Web</small>
+            </div>
+
+        </div>
+    </div>
+</footer>
+
+<!-- BOTÓN FLOTANTE: vuelve arriba de la página -->
+<a href="#" class="boton-flotante" aria-label="Volver arriba">
     <i class="fa-solid fa-arrow-up"></i>
 </a>
+
+<!-- JS DE BOOTSTRAP: va al final del body.
+     Hace funcionar el menú hamburguesa, el dropdown y los demás componentes. -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 
 </body>
 </html>
