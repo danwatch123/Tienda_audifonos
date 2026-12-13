@@ -212,6 +212,58 @@
             </div>
 
         </div>
+
+        <!-- ============================================================
+             COMPONENTE: ACORDEÓN DE BOOTSTRAP (preguntas frecuentes)
+             accordion-item → cada pregunta.
+             accordion-button → el título en el que se hace clic.
+             accordion-collapse collapse → la respuesta, que se abre y se cierra.
+             data-bs-parent="#preguntas" → al abrir una, se cierran las demás.
+             La primera tiene la clase "show": aparece abierta.
+             ============================================================ -->
+        <h3 class="subtitulo-video mt-5 mb-3">Preguntas frecuentes</h3>
+        <div class="accordion" id="preguntas">
+            <div class="accordion-item">
+                <h4 class="accordion-header">
+                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#respuesta1" aria-expanded="true" aria-controls="respuesta1">
+                        ¿Cuánto demora el envío?
+                    </button>
+                </h4>
+                <div id="respuesta1" class="accordion-collapse collapse show" data-bs-parent="#preguntas">
+                    <div class="accordion-body">En Lima, entre 24 y 48 horas. A provincias, entre 48 y 72 horas. Te enviamos el código de seguimiento por correo.</div>
+                </div>
+            </div>
+            <div class="accordion-item">
+                <h4 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#respuesta2" aria-expanded="false" aria-controls="respuesta2">
+                        ¿Qué cubre la garantía?
+                    </button>
+                </h4>
+                <div id="respuesta2" class="accordion-collapse collapse" data-bs-parent="#preguntas">
+                    <div class="accordion-body">La garantía de 12 meses cubre fallas de fábrica: batería que no carga, problemas de conexión bluetooth o sonido que se corta. No cubre golpes ni daños por agua.</div>
+                </div>
+            </div>
+            <div class="accordion-item">
+                <h4 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#respuesta3" aria-expanded="false" aria-controls="respuesta3">
+                        ¿Cómo solicito una reparación?
+                    </button>
+                </h4>
+                <div id="respuesta3" class="accordion-collapse collapse" data-bs-parent="#preguntas">
+                    <div class="accordion-body">Escríbenos desde la página de Contacto eligiendo «Reparación». Te indicaremos cómo enviar tus audífonos o en qué tienda dejarlos.</div>
+                </div>
+            </div>
+            <div class="accordion-item">
+                <h4 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#respuesta4" aria-expanded="false" aria-controls="respuesta4">
+                        ¿Qué medios de pago aceptan?
+                    </button>
+                </h4>
+                <div id="respuesta4" class="accordion-collapse collapse" data-bs-parent="#preguntas">
+                    <div class="accordion-body">Aceptamos tarjetas de crédito y débito, transferencias bancarias, Yape y Plin.</div>
+                </div>
+            </div>
+        </div>
     </div>
 
 </main>
