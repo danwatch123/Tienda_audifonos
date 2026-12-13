@@ -3,148 +3,272 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Catálogo de audífonos inalámbricos: modelos, características y precios.">
+    <!-- DESCRIPCIÓN EN GOOGLE -->
+    <meta name="description" content="Catálogo de audífonos, parlantes y micrófonos de las mejores marcas.">
     <title>Productos - Audífonos inalámbricos</title>
 
+    <!-- FAVICON -->
     <link rel="icon" type="image/png" href="../media/imagenes/favicon.jpg">
+
+    <!-- BOOTSTRAP 5.3 (CSS): va ANTES de nuestros CSS para que
+         nuestras reglas puedan cambiar sus colores -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+
     <!-- ÍCONOS: Font Awesome por CDN -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/all.min.css">
-        <!-- PLUGIN bxSlider -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bxslider@4.2.17/dist/jquery.bxslider.min.css">
-    <link rel="stylesheet" href="../css/style.css">
-    <link rel="stylesheet" href="../css/style_productos.css">
 
+    <!-- GOOGLE FONTS: Roboto para los títulos -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+
+    <!-- NUESTROS CSS -->
+    <link rel="stylesheet" href="../css/style.css">
+    <!-- PLUGIN bxSlider: su hoja de estilos por CDN (antes de style_productos.css,
+         para que nuestras reglas puedan cambiar sus colores) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bxslider@4.2.17/dist/jquery.bxslider.min.css">
+    <link rel="stylesheet" href="../css/style_productos.css">
 </head>
 <body>
-    <header class="encabezado">
-        <nav class="botonera">
-            <a href="../index.html">Inicio</a>
-            <a href="#">Planes</a>
-            <a href="contacto.html">Contacto</a>
-        </nav>
-        <img src="../media/imagenes/logotipo-auriculares_10250-2549.jpg" alt="Logotipo" class="logo">
-    </header>
 
-    <nav class="menu-fijo menu-iconos">
-        <ul class="barra-principal">
-            <li><a href="../index.html"><i class="fa-solid fa-house"></i> Inicio</a></li>
-            <li><a href="productos.html"><i class="fa-solid fa-headphones"></i> Productos</a></li>
-            <li><a href="servicios.html">Servicios</a></li>
-            <li><a href="contacto.html">Contacto</a></li>
-        </ul>
-    </nav>
+<!-- ============================================================
+     NAVBAR DE BOOTSTRAP (la misma en las 4 páginas)
+     navbar-expand-lg → en computadora el menú se ve completo;
+                        en celular y tablet se esconde en el botón ☰.
+     sticky-top       → la barra se queda pegada arriba al hacer scroll.
+     data-bs-theme="dark" → Bootstrap usa colores claros para el texto.
+     ============================================================ -->
+<nav class="navbar navbar-expand-lg navbar-tienda sticky-top" data-bs-theme="dark">
+    <div class="container">
 
-    <h2>Nuestros productos</h2>
-        <!-- GALERÍA CON EL PLUGIN bxSlider -->
-    <section class="galeria">
-        <ul class="slider">
-            <li><img src="../media/imagenes/audifono_sony.jpg" alt="audífono negro con fondo azul" title="Sony: cancelación de ruido"></li>
-            <li><img src="../media/imagenes/audifono_jbl.jpg" alt="audífonos anaranjados sobre equipo de sonido" title="JBL: sonido potente"></li>
-            <li><img src="../media/imagenes/audifono_bose.jpg" alt="audífonos color crema con luces de neón" title="Bose: comodidad premium"></li>
-            <li><img src="../media/imagenes/parlante_bluetooth_1.jpg" alt="parlante bluetooth" title="Parlantes bluetooth"></li>
-            <li><img src="../media/imagenes/microfonos_1.jpg" alt="micrófonos" title="Micrófonos"></li>
-        </ul>
-    </section>
+        <!-- MARCA: logo + nombre de la tienda -->
+        <a class="navbar-brand d-flex align-items-center gap-2" href="../index.html">
+            <img src="../media/imagenes/logotipo-auriculares_10250-2549.jpg" alt="logotipo de audífonos" class="logo-nav">
+            Tienda Audífonos
+        </a>
 
+        <!-- BOTÓN HAMBURGUESA ☰: solo aparece en pantallas pequeñas.
+             data-bs-toggle="collapse" → al hacer clic abre o cierra el menú.
+             data-bs-target="#menuPrincipal" → indica qué menú abre. -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal"
+                aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir menú">
+            <span class="navbar-toggler-icon"></span>
+        </button>
 
-    <section id="Productos">
-    <h3 class="subtitulo-video">Audífonos</h3>
-    <p><strong>Ofrecemos una amplia variedad de marcas y modelos</strong></p>
-    <img src="../media/imagenes/audifono_apple.jpg" alt="Audífono">
-    </section>
+        <!-- MENÚ que se esconde en celular (collapse).
+             ms-auto → empuja el menú a la derecha (margin-start: auto). -->
+        <div class="collapse navbar-collapse" id="menuPrincipal">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="../index.html"><i class="fa-solid fa-house"></i> Inicio</a>
+                </li>
 
-    <section id="Productos">
-    <h3 class="subtitulo-video">Parlantes</h3>
-    <p><strong>Ofrecemos una amplia variedad de marcas y modelos</strong></p>
-    <img src="../media/imagenes/parlante_bluetooth_1.jpg" alt="Audífono">
-    </section>
+                <!-- DROPDOWN: menú desplegable con las categorías -->
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle active" aria-current="page" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="fa-solid fa-headphones"></i> Productos
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="productos.html">Ver todos</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item" href="productos.html#audifonos">Audífonos</a></li>
+                        <li><a class="dropdown-item" href="productos.html#parlantes">Parlantes</a></li>
+                        <li><a class="dropdown-item" href="productos.html#microfonos">Micrófonos</a></li>
+                    </ul>
+                </li>
 
-    <section id="Productos">
-    <h3 class="subtitulo-video">Micrófonos</h3>
-    <p><strong>Ofrecemos una amplia variedad de marcas y modelos</strong></p>
-    <img src="../media/imagenes/microfonos_1.jpg" alt="Audífono">
-    </section>
+                <li class="nav-item">
+                    <a class="nav-link" href="servicios.html"><i class="fa-solid fa-suitcase"></i> Servicios</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="contacto.html"><i class="fa-solid fa-phone"></i> Contacto</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
 
+<main class="container my-5">
 
-    <!-- 
-     TABLA DE PRECIOS -->
-<div class="tabla-scroll">
-    <table class="tabla-precios">
+    <h2 class="titulo-seccion mb-4">Nuestros productos</h2>
 
-        <!-- CAPTION: título de la tabla -->
-        <caption>Comparativa de audífonos 2026</caption>
-
-        <!-- THEAD: cabecera con los títulos de las columnas.
-             scope="col": cada th es el título. -->
-        <thead>
-            <tr>
-                <th scope="col">Tipo</th>
-                <th scope="col">Marca</th>
-                <th scope="col">Modelo</th>
-                <th scope="col">Batería</th>
-                <th scope="col">Precio</th>
-            </tr>
-        </thead>
-
-        <!-- TBODY: datos -->
-        <tbody>
-            <tr>
-                <!-- ROWSPAN="3": ocupa 3 filas (vertical) -->
-                <th scope="row" rowspan="3">Over-ear</th>
-                <td>Sony</td>
-                <td>WH-1000XM5</td>
-                <td>30 h</td>
-                <td>S/ 1 299</td>
-            </tr>
-            <tr>
-                <td>Bose</td>
-                <td>QuietComfort Ultra</td>
-                <td>24 h</td>
-                <td>S/ 1 499</td>
-            </tr>
-            <tr>
-                <td>Sennheiser</td>
-                <td>Momentum 4</td>
-                <td>60 h</td>
-                <td>S/ 1 199</td>
-            </tr>
-            <tr>
-                <!-- rowspan del segundo grupo -->
-                <th scope="row" rowspan="3">In-ear</th>
-                <td>Apple</td>
-                <td>AirPods Pro 2</td>
-                <td>6 h</td>
-                <td>S/ 999</td>
-            </tr>
-            <tr>
-                <td>Samsung</td>
-                <td>Galaxy Buds3 Pro</td>
-                <td>6 h</td>
-                <td>S/ 849</td>
-            </tr>
-            <tr>
-                <td>Xiaomi</td>
-                <td>Redmi Buds 6 Pro</td>
-                <td>9 h</td>
-                <td>S/ 299</td>
-            </tr>
-        </tbody>
-
-        <!-- TFOOT: abajo de la tabla.
-             COLSPAN="5": la celda ocupa las 5 columnas (horizontal) -->
-        <tfoot>
-            <tr>
-                <td colspan="5">Precios referenciales en soles. Incluyen IGV.</td>
-            </tr>
-        </tfoot>
-    </table>
-</div>
+    <!-- GALERÍA CON EL PLUGIN bxSlider (jQuery)
+         col-12 col-lg-8 mx-auto → ocupa todo el ancho en celular
+         y 8 de 12 columnas, centrada, en computadora. -->
+    <div class="row">
+        <section class="galeria col-12 col-lg-8 mx-auto">
+            <ul class="slider">
+                <li><img src="../media/imagenes/audifono_sony.jpg" alt="audífono negro con fondo azul" title="Sony: cancelación de ruido"></li>
+                <li><img src="../media/imagenes/audifono_jbl.jpg" alt="audífonos anaranjados sobre equipo de sonido" title="JBL: sonido potente"></li>
+                <li><img src="../media/imagenes/audifono_bose.jpg" alt="audífonos color crema con luces de neón" title="Bose: comodidad premium"></li>
+                <li><img src="../media/imagenes/parlante_bluetooth_1.jpg" alt="parlante bluetooth" title="Parlantes bluetooth"></li>
+                <li><img src="../media/imagenes/microfonos_1.jpg" alt="micrófonos" title="Micrófonos"></li>
+            </ul>
+        </section>
+    </div>
 
 
-<!-- plugin jQuery en bxSlider -->
-<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>                          <!-- 1° jQuery -->
-<script src="https://cdn.jsdelivr.net/npm/bxslider@4.2.17/dist/jquery.bxslider.min.js"></script> <!-- 2° plugin -->
-<script src="../js/slider.js"></script>                                                       <!-- 3° tu archivo -->
+    <!-- CATEGORÍAS EN CARDS
+         col-12 → en celular, 1 por fila. col-md-4 → desde tablet, 3 en una fila.
+         Cada una tiene su id para saltar desde el menú desplegable. -->
+    <div class="row g-4 mt-2">
+        <section class="col-12 col-md-4" id="audifonos">
+            <div class="card h-100 text-center">
+                <img src="../media/imagenes/audifono_apple.jpg" alt="audífono blanco sobre fondo blanco" class="card-img-top foto">
+                <div class="card-body">
+                    <h3 class="card-title">Audífonos</h3>
+                    <p class="card-text"><strong>Ofrecemos una amplia variedad de marcas y modelos</strong></p>
+                </div>
+            </div>
+        </section>
+
+        <section class="col-12 col-md-4" id="parlantes">
+            <div class="card h-100 text-center">
+                <img src="../media/imagenes/parlante_bluetooth_1.jpg" alt="parlante bluetooth" class="card-img-top foto">
+                <div class="card-body">
+                    <h3 class="card-title">Parlantes</h3>
+                    <p class="card-text"><strong>Ofrecemos una amplia variedad de marcas y modelos</strong></p>
+                </div>
+            </div>
+        </section>
+
+        <section class="col-12 col-md-4" id="microfonos">
+            <div class="card h-100 text-center">
+                <img src="../media/imagenes/microfonos_1.jpg" alt="micrófonos" class="card-img-top foto">
+                <div class="card-body">
+                    <h3 class="card-title">Micrófonos</h3>
+                    <p class="card-text"><strong>Ofrecemos una amplia variedad de marcas y modelos</strong></p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+
+    <!-- TABLA DE PRECIOS CON BOOTSTRAP
+         table-responsive → si no cabe en el celular, se desliza de lado.
+         table-striped → filas cebra. table-hover → resalta la fila con el mouse.
+         table-bordered → bordes en todas las celdas. align-middle → texto centrado en vertical. -->
+    <div class="row mt-5">
+        <div class="col-12 col-lg-10 mx-auto">
+            <div class="table-responsive panel-claro p-3">
+                <table class="table table-striped table-hover table-bordered align-middle caption-top mb-0">
+
+                    <!-- CAPTION: título de la tabla (caption-top lo pone arriba) -->
+                    <caption class="titulo-tabla">Comparativa de audífonos 2026</caption>
+
+                    <!-- THEAD: cabecera. scope="col": cada th es el título de una columna. -->
+                    <thead>
+                        <tr>
+                            <th scope="col">Tipo</th>
+                            <th scope="col">Marca</th>
+                            <th scope="col">Modelo</th>
+                            <th scope="col">Batería</th>
+                            <th scope="col">Precio</th>
+                        </tr>
+                    </thead>
+
+                    <!-- TBODY: datos -->
+                    <tbody>
+                        <tr>
+                            <!-- ROWSPAN="3": la celda ocupa 3 filas (vertical) -->
+                            <th scope="row" rowspan="3">Over-ear</th>
+                            <td>Sony</td>
+                            <td>WH-1000XM5</td>
+                            <td>30 h</td>
+                            <td>S/ 1 299</td>
+                        </tr>
+                        <tr>
+                            <td>Bose</td>
+                            <td>QuietComfort Ultra</td>
+                            <td>24 h</td>
+                            <td>S/ 1 499</td>
+                        </tr>
+                        <tr>
+                            <td>Sennheiser</td>
+                            <td>Momentum 4</td>
+                            <td>60 h</td>
+                            <td>S/ 1 199</td>
+                        </tr>
+                        <tr>
+                            <th scope="row" rowspan="3">In-ear</th>
+                            <td>Apple</td>
+                            <td>AirPods Pro 2</td>
+                            <td>6 h</td>
+                            <td>S/ 999</td>
+                        </tr>
+                        <tr>
+                            <td>Samsung</td>
+                            <td>Galaxy Buds3 Pro</td>
+                            <td>6 h</td>
+                            <td>S/ 849</td>
+                        </tr>
+                        <tr>
+                            <td>Xiaomi</td>
+                            <td>Redmi Buds 6 Pro</td>
+                            <td>9 h</td>
+                            <td>S/ 299</td>
+                        </tr>
+                    </tbody>
+
+                    <!-- TFOOT: COLSPAN="5": la celda ocupa las 5 columnas (horizontal) -->
+                    <tfoot>
+                        <tr>
+                            <td colspan="5" class="text-center fst-italic">Precios referenciales en soles. Incluyen IGV.</td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </div>
+    </div>
+
+</main>
+
+<!-- ============================================================
+     PIE DE PÁGINA (el mismo en las 4 páginas)
+     Cuadrícula: en celular las 3 columnas van una debajo de otra
+     (col-12); desde tablet van en una sola fila (col-md-4).
+     ============================================================ -->
+<footer class="pie-pagina mt-5">
+    <div class="container py-4">
+        <div class="row g-3 align-items-center">
+
+            <div class="col-12 col-md-4 text-center text-md-start">
+                <strong>Tienda Audífonos</strong><br>
+                <small>Lima, Perú · Lunes a sábado, 9:00 a 18:00</small>
+            </div>
+
+            <div class="col-12 col-md-4">
+                <!-- list-unstyled → quita las viñetas.
+                     d-flex + justify-content-center + gap-3 → íconos en fila, centrados y separados. -->
+                <ul class="redes list-unstyled d-flex justify-content-center gap-3 mb-0">
+                    <li><a href="https://facebook.com/miaudífono" target="_blank" rel="noopener"><i class="fa-brands fa-facebook"></i>Facebook</a></li>
+                    <li><a href="https://instagram.com/miaudífono" target="_blank" rel="noopener"><i class="fa-brands fa-instagram"></i>Instagram</a></li>
+                    <li><a href="mailto:dfasabih@gmail.com"><i class="fa-solid fa-envelope"></i>Correo</a></li>
+                </ul>
+            </div>
+
+            <div class="col-12 col-md-4 text-center text-md-end">
+                <small>&copy; 2026 Tienda Audífonos · Proyecto de Diseño y Desarrollo Web</small>
+            </div>
+
+        </div>
+    </div>
+</footer>
+
+<!-- BOTÓN FLOTANTE: vuelve arriba de la página -->
+<a href="#" class="boton-flotante" aria-label="Volver arriba">
+    <i class="fa-solid fa-arrow-up"></i>
+</a>
+
+<!-- JS DE BOOTSTRAP: va al final del body.
+     Hace funcionar el menú hamburguesa, el dropdown y los demás componentes. -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- PLUGINS DE JQUERY: el ORDEN importa.
+     1° jQuery (una sola vez), 2° el plugin, 3° nuestro archivo JS. -->
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bxslider@4.2.17/dist/jquery.bxslider.min.js"></script>
+<script src="../js/slider.js"></script>
 
 </body>
 </html>
