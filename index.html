@@ -163,9 +163,12 @@
                     <!-- ratio ratio-16x9 → utility de Bootstrap: el video de YouTube
                          mantiene la proporción 16:9 en cualquier pantalla -->
                     <div class="ratio ratio-16x9">
-                        <iframe src="https://youtube.com/embed/o5nXd258aPs"
+                            <!-- referrerpolicy: YouTube necesita saber desde qué página
+                             se ve el video; sin esto muestra "Error 153" -->
+                        <iframe src="https://www.youtube.com/embed/o5nXd258aPs"
                                 title="Mejores audífonos 2026"
-                                allow="autoplay; fullscreen"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                referrerpolicy="strict-origin-when-cross-origin"
                                 allowfullscreen></iframe>
                     </div>
                 </div>
